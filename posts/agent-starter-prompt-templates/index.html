@@ -1,0 +1,832 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050505"><script>
+  !function () {
+    const storageKey = "vint-color-scheme";
+    const darkThemeColor = "#050505";
+    const lightThemeColor = "#fafaf9";
+    const normalizeTheme = (theme) => theme === "light" ? "light" : "dark";
+
+    const createThemeController = () => {
+      const read = () => {
+        try {
+          return normalizeTheme(localStorage.getItem(storageKey));
+        } catch {
+          return "dark";
+        }
+      };
+
+      const apply = (doc, theme) => {
+        const normalizedTheme = normalizeTheme(theme);
+        const isDark = normalizedTheme === "dark";
+        doc.documentElement.classList.toggle("dark", isDark);
+        doc
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", isDark ? darkThemeColor : lightThemeColor);
+        doc.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+          button.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light theme" : "Switch to dark theme"
+          );
+        });
+      };
+
+      const persist = (theme) => {
+        const normalizedTheme = normalizeTheme(theme);
+
+        try {
+          localStorage.setItem(storageKey, normalizedTheme);
+        } catch {}
+
+        return normalizedTheme;
+      };
+
+      const controller = { apply, persist, read };
+
+      document.addEventListener("astro:before-swap", (event) => {
+        controller.apply(event.newDocument, controller.read());
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === storageKey) {
+          controller.apply(document, event.newValue);
+          document.dispatchEvent(new Event("vint:theme-storage-change"));
+        }
+      });
+
+      return controller;
+    };
+
+    const theme = window.__vintTheme || createThemeController();
+    window.__vintTheme = theme;
+    theme.apply(document, theme.read());
+  }();
+</script><title>AI 开发提示词模版 | Vint</title><meta name="description" content="专为新手和独立开发者整理的 Coding Agent 需求说明书与提示词模版，覆盖网页端、桌面端与 CLI 四大场景。只需填写几行大白话想法，数据保存方式、环境检查、技术栈与组件库（含官网与 GitHub 链接）均已预填，复制即可直接发给 Claude Code、Codex、Cursor 等 AI 工具。"><meta name="generator" content="Astro v7.4.7"><link rel="icon" href="/img/icon/favicon.png"><link rel="shortcut icon" href="/img/icon/favicon.png"><link rel="apple-touch-icon" href="/img/icon/favicon.png"><link rel="alternate" type="application/rss+xml" title="Vint RSS" href="/rss.xml"><meta property="og:title" content="AI 开发提示词模版 | Vint"><meta property="og:description" content="专为新手和独立开发者整理的 Coding Agent 需求说明书与提示词模版，覆盖网页端、桌面端与 CLI 四大场景。只需填写几行大白话想法，数据保存方式、环境检查、技术栈与组件库（含官网与 GitHub 链接）均已预填，复制即可直接发给 Claude Code、Codex、Cursor 等 AI 工具。"><meta property="og:type" content="article"><meta property="og:image" content="https://vintlin.com/og-default.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 开发提示词模版 | Vint"><meta name="twitter:description" content="专为新手和独立开发者整理的 Coding Agent 需求说明书与提示词模版，覆盖网页端、桌面端与 CLI 四大场景。只需填写几行大白话想法，数据保存方式、环境检查、技术栈与组件库（含官网与 GitHub 链接）均已预填，复制即可直接发给 Claude Code、Codex、Cursor 等 AI 工具。"><meta name="twitter:image" content="https://vintlin.com/og-default.svg"><link rel="canonical" href="https://vintlin.com/posts/agent-starter-prompt-templates/"><script defer data-domain="vintlin.com" src="https://plausible.io/js/script.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI 开发提示词模版","description":"专为新手和独立开发者整理的 Coding Agent 需求说明书与提示词模版，覆盖网页端、桌面端与 CLI 四大场景。只需填写几行大白话想法，数据保存方式、环境检查、技术栈与组件库（含官网与 GitHub 链接）均已预填，复制即可直接发给 Claude Code、Codex、Cursor 等 AI 工具。","datePublished":"2026-12-09T03:15:00.000Z","inLanguage":"zh-CN","url":"https://vintlin.com/posts/agent-starter-prompt-templates/","image":["https://vintlin.com/og-default.svg"],"author":{"@type":"Person","name":"Vint","url":"https://vintlin.com/about/"},"publisher":{"@type":"Person","name":"Vint"}}</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><link rel="stylesheet" href="/_astro/BaseLayout.C1CrfmAy.css"></head><body data-background-visible="false"><div data-astro-transition-persist="astro-uhbqetr2-1" class="noise-drift-background" data-noise-drift-root aria-hidden="true" data-astro-cid-nd45e25i><canvas data-noise-drift-background data-astro-cid-nd45e25i></canvas></div><script type="module" src="/_astro/NoiseDriftBackground.astro_astro_type_script_index_0_lang.DGK_Kses.js"></script><header data-astro-transition-persist="site-header" class="site-header" data-pagefind-ignore><a class="brand-mark" href="/" aria-label="Vint home" data-astro-prefetch="viewport" data-header-nav-check data-header-home-link style="--brand-icon: url(&quot;/img/icon/icon_web.svg&quot;)"><span class="brand-mark-icon" aria-hidden="true"></span></a><nav class="site-nav" aria-label="Primary"><div class="site-nav-spacer"></div><div class="site-nav-links"><a href="/projects/" class="nav-link" data-nav-icon="/icons/project.svg" data-astro-prefetch="viewport" data-header-nav-check="true" data-header-nav-link="true" data-nav-match="[&quot;/projects/&quot;]"><span class="nav-link-label">Project</span><img class="nav-link-icon" src="/icons/project.svg" alt="" aria-hidden="true"></a><a href="/posts/" class="nav-link is-active" data-nav-icon="/icons/post.svg" data-astro-prefetch="viewport" data-header-nav-check="true" data-header-nav-link="true" data-nav-match="[&quot;/posts/&quot;,&quot;/notes/&quot;]"><span class="nav-link-label">Post</span><img class="nav-link-icon" src="/icons/post.svg" alt="" aria-hidden="true"></a><a href="/photos/" class="nav-link" data-nav-icon="/icons/photo.svg" data-astro-prefetch="viewport" data-header-nav-check="true" data-header-nav-link="true" data-nav-match="[&quot;/photos/&quot;]"><span class="nav-link-label">Photo</span><img class="nav-link-icon" src="/icons/photo.svg" alt="" aria-hidden="true"></a><a href="https://github.com/VintLin" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" class="nav-link" data-nav-icon="/icons/github.svg"><span class="nav-link-label">GitHub</span><img class="nav-link-icon" src="/icons/github.svg" alt="" aria-hidden="true"></a><a class="nav-link nav-icon-link rss-icon" href="/rss.xml" aria-label="Subscribe to RSS" data-header-nav-check><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM96 136c0-13.3 10.7-24 24-24 137 0 248 111 248 248 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-110.5-89.5-200-200-200-13.3 0-24-10.7-24-24zm0 96c0-13.3 10.7-24 24-24 83.9 0 152 68.1 152 152 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-57.4-46.6-104-104-104-13.3 0-24-10.7-24-24zm0 120a32 32 0 1 1 64 0 32 32 0 1 1-64 0z"></path></svg></a><button class="nav-link nav-icon-link theme-toggle mode-icon" type="button" data-theme-toggle aria-label="Switch to light theme"><svg class="light-mode" viewBox="0 -32 576 576" fill="currentColor" aria-hidden="true" focusable="false"><path d="M288-32c8 0 15.4 4 19.9 10.6l58.8 87.4 103.4-20.2c7.8-1.5 15.9.9 21.6 6.6s8.1 13.8 6.6 21.6L478 177.3 565.4 236.1C572 240.5 576 248 576 256s-4 15.4-10.6 19.9L478 334.7 498.2 438c1.5 7.8-.9 15.9-6.6 21.6s-13.8 8.1-21.6 6.6L366.7 446 307.9 533.4C303.4 540 296 544 288 544s-15.4-4-19.9-10.6L209.3 446 105.9 466.2c-7.8 1.5-15.9-.9-21.6-6.6s-8.1-13.8-6.6-21.6L98 334.7 10.6 275.9C4 271.4 0 264 0 256s4-15.4 10.6-19.9L98 177.3 77.8 73.9c-1.5-7.8.9-15.9 6.6-21.6s13.8-8.1 21.6-6.6l103.3 20.2 58.8-87.4 1.8-2.3C274.4-29 281-32 288-32zm-47.8 138c-5.4 8-15 12-24.5 10.2l-84-16.4 16.4 84c1.8 9.5-2.2 19.1-10.2 24.5L67 256l71 47.8c8 5.4 12 15 10.2 24.5l-16.4 84 84-16.4 3.5-.4c8.3-.4 16.3 3.6 21 10.6l47.8 71 47.8-71 2.2-2.8c5.6-6.1 14-9 22.3-7.3l84 16.4-16.4-84c-1.8-9.5 2.2-19.1 10.2-24.5l71-47.8-71-47.8c-8-5.4-12-15-10.2-24.5l16.4-84-84 16.4c-9.5 1.8-19.1-2.2-24.5-10.2l-47.8-71-47.8 71zM288 376a120 120 0 1 1 0-240 120 120 0 1 1 0 240zm0-192a72 72 0 1 0 0 144 72 72 0 1 0 0-144z"></path></svg><svg class="dark-mode" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M239.3 48.7C132.2 57.2 48 146.8 48 256c0 114.9 93.1 208 208 208 33.3 0 64.7-7.8 92.6-21.7C245.2 418.9 168 326.5 168 216c0-65.8 27.4-125.1 71.3-167.3zM0 256C0 114.6 114.6 0 256 0c19.4 0 38.4 2.2 56.7 6.3 9.9 2.2 17.3 10.5 18.5 20.5s-4 19.8-13.1 24.4C257.5 81.4 216 143.9 216 216c0 101.6 82.4 184 184 184 5 0 9.9-.2 14.8-.6 10.1-.8 19.6 4.8 23.8 14.1s2 20.1-5.3 27.1C387.3 484.8 324.8 512 256 512 114.6 512 0 397.4 0 256z"></path></svg></button><button class="nav-link nav-icon-link search-icon" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg></button></div></nav></header><script>
+  (() => {
+  const root = document.documentElement;
+  const theme = window.__vintTheme;
+  const themeTransitionState = window.__vintThemeTransitionState || {
+    generation: 0,
+    running: false,
+    transition: null,
+    animation: null,
+    listenersBound: false
+  };
+  window.__vintThemeTransitionState = themeTransitionState;
+
+  const normalizePathname = (pathname) => {
+    if (!pathname || pathname === "/") {
+      return "/";
+    }
+
+    return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  };
+
+  const bindHeaderLinkGuards = () => {
+    const headerLinks = document.querySelectorAll("[data-header-nav-check]");
+
+    headerLinks.forEach((link) => {
+      if (link.dataset.headerNavBound === "true") {
+        return;
+      }
+
+      link.dataset.headerNavBound = "true";
+      link.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        const href = link.getAttribute("href");
+
+        if (!href) {
+          return;
+        }
+
+        const targetUrl = new URL(href, window.location.href);
+        const currentPath = normalizePathname(window.location.pathname);
+        const targetPath = normalizePathname(targetUrl.pathname);
+
+        if (targetUrl.origin === window.location.origin && currentPath === targetPath) {
+          event.preventDefault();
+        }
+      });
+    });
+  };
+
+  const syncHeaderActiveState = () => {
+    const currentPath = normalizePathname(window.location.pathname);
+    const homeLink = document.querySelector("[data-header-home-link]");
+    const navLinks = document.querySelectorAll("[data-header-nav-link]");
+
+    if (homeLink) {
+      if (currentPath === "/") {
+        homeLink.setAttribute("aria-current", "page");
+      } else {
+        homeLink.removeAttribute("aria-current");
+      }
+    }
+
+    navLinks.forEach((link) => {
+      const rawMatches = link.getAttribute("data-nav-match");
+      const matches = rawMatches ? JSON.parse(rawMatches) : [];
+      const isActive = matches.some((href) => {
+        const normalizedHref = normalizePathname(href);
+        return normalizedHref === "/"
+          ? currentPath === normalizedHref
+          : currentPath.startsWith(normalizedHref);
+      });
+
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const bindThemeButtons = () => {
+    const buttons = document.querySelectorAll("[data-theme-toggle]");
+
+    buttons.forEach((button) => {
+      if (button.dataset.themeBound === "true") {
+        return;
+      }
+
+      button.dataset.themeBound = "true";
+      button.addEventListener("click", () => {
+        if (themeTransitionState.running) {
+          return;
+        }
+
+        const next = root.classList.contains("dark") ? "light" : "dark";
+        animateThemeTransition(button, theme.persist(next));
+      });
+    });
+  };
+
+  const initializeHeader = () => {
+    theme.apply(document, theme.read());
+    bindHeaderLinkGuards();
+    bindThemeButtons();
+    syncHeaderActiveState();
+  };
+
+  const resolveThemeTransitionOrigin = (button) => {
+    if (!button.isConnected) {
+      return null;
+    }
+
+    const rect = button.getBoundingClientRect();
+    const buttonCenter = {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2
+    };
+
+    return rect.width > 0 && rect.height > 0 && Number.isFinite(buttonCenter.x) && Number.isFinite(buttonCenter.y)
+      ? buttonCenter
+      : null;
+  };
+
+  const resolveThemeTransitionRadius = ({ x, y }) =>
+    Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+  const setThemeButtonsBusy = (busy) => {
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.toggleAttribute("aria-disabled", busy);
+      button.toggleAttribute("aria-busy", busy);
+    });
+  };
+
+  const setBackgroundTransitionPaused = (paused) => {
+    window.__noiseDriftBackground?.setTransitionPaused(paused);
+  };
+
+  const stopThemeTransition = () => {
+    themeTransitionState.generation += 1;
+    themeTransitionState.running = false;
+
+    try {
+      themeTransitionState.animation?.cancel();
+    } catch {}
+
+    try {
+      themeTransitionState.transition?.skipTransition();
+    } catch {}
+
+    setBackgroundTransitionPaused(false);
+    themeTransitionState.animation = null;
+    themeTransitionState.transition = null;
+    setThemeButtonsBusy(false);
+  };
+
+  const finishThemeTransition = (generation) => {
+    if (themeTransitionState.generation !== generation) {
+      return;
+    }
+
+    themeTransitionState.running = false;
+    setBackgroundTransitionPaused(false);
+    themeTransitionState.animation = null;
+    themeTransitionState.transition = null;
+    setThemeButtonsBusy(false);
+  };
+
+  const animateThemeTransition = (button, nextMode) => {
+    const supportsViewTransition = typeof document.startViewTransition === "function";
+    const origin = resolveThemeTransitionOrigin(button);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!supportsViewTransition || !origin || reducedMotion) {
+      theme.apply(document, nextMode);
+      return;
+    }
+
+    const generation = themeTransitionState.generation + 1;
+    themeTransitionState.generation = generation;
+    themeTransitionState.running = true;
+    setThemeButtonsBusy(true);
+    setBackgroundTransitionPaused(true);
+
+    const radius = resolveThemeTransitionRadius(origin);
+    const originX = `${(origin.x / innerWidth) * 100}%`;
+    const originY = `${(origin.y / innerHeight) * 100}%`;
+    const from = `circle(0px at ${originX} ${originY})`;
+    const to = `circle(${radius}px at ${originX} ${originY})`;
+    const isExpanding = nextMode === "light";
+
+    let transition;
+    try {
+      transition = document.startViewTransition(() => theme.apply(document, nextMode));
+      themeTransitionState.transition = transition;
+    } catch {
+      theme.apply(document, nextMode);
+      finishThemeTransition(generation);
+      return;
+    }
+
+    transition.ready
+      .then(() => {
+        if (themeTransitionState.generation !== generation) return;
+        const animation = document.documentElement.animate(
+          { clipPath: isExpanding ? [from, to] : [to, from] },
+          {
+            duration: nextMode === "light" ? 400 : 370,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            composite: "replace",
+            fill: "both",
+            pseudoElement: isExpanding
+              ? "::view-transition-new(root)"
+              : "::view-transition-old(root)"
+          }
+        );
+        themeTransitionState.animation = animation;
+        return Promise.all([animation.finished, transition.finished]);
+      })
+      .catch(() => {
+        try {
+          transition.skipTransition();
+        } catch {}
+      })
+      .finally(() => finishThemeTransition(generation));
+  };
+
+  if (!themeTransitionState.listenersBound) {
+    themeTransitionState.listenersBound = true;
+    document.addEventListener("astro:before-swap", stopThemeTransition);
+    document.addEventListener("astro:page-load", initializeHeader);
+    document.addEventListener("vint:theme-storage-change", stopThemeTransition);
+  }
+
+  initializeHeader();
+  })();
+</script><main class="page-main" data-pagefind-body><div class="page-content"><article class="page-shell page-section"><header class="prose"><h1 class="page-title slide-enter" data-pagefind-meta="title">AI 开发提示词模版</h1><p class="article-meta slide-enter">2026年12月9日 · 16min ·中文</p><p class="page-summary slide-enter" data-pagefind-meta="excerpt">专为新手和独立开发者整理的 Coding Agent 需求说明书与提示词模版，覆盖网页端、桌面端与 CLI 四大场景。只需填写几行大白话想法，数据保存方式、环境检查、技术栈与组件库（含官网与 GitHub 链接）均已预填，复制即可直接发给 Claude Code、Codex、Cursor 等 AI 工具。</p></header><div class="prose slide-enter-content"><p>让 AI 帮你写项目，开头把需求说清楚最省事。如果你不会写代码，或者不想每次开新项目都花半天跟 AI 拉扯“用什么框架、数据存哪、环境缺什么”，可以直接用下面这 4 份开局提示词模版。</p>
+<p><strong>怎么用（3 步）：</strong></p>
+<ol>
+<li>在下面表格里找到最接近你想法的场景，复制整段代码块；</li>
+<li>只需要修改 <code>[方括号]</code> 里的几行大白话（想做什么、给谁用、哪 3 个功能、不要什么）；</li>
+<li>后面的数据保存、环境检查、技术栈和组件库（含官网与 GitHub 链接）都已经预填好，macOS 和 Windows 通用。看不懂不用改，直接整段发给 Claude Code、Codex、Cursor 或其他 Coding Agent。</li>
+</ol>
+<blockquote>
+<p>如果 AI 动手前反问你“选方案 A 还是方案 B”，你拿不准时直接回复：“帮我选最简单、最少依赖、不用额外花钱的那个方案。”</p>
+</blockquote>
+<hr>
+<h2 id="场景速查我该复制哪一份">场景速查：我该复制哪一份？</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">你想做什么</th><th align="left">对应场景</th><th align="left">预填技术栈</th></tr></thead><tbody><tr><td align="left">交互丰富的单页网站、本机打开的个人 Web 控制台</td><td align="left"><a href="#%E6%83%85%E5%86%B5-1%E7%BD%91%E9%A1%B5%E7%AB%AF%E4%BA%A4%E4%BA%92%E5%9E%8B-spa--%E6%9C%AC%E5%9C%B0%E6%8E%A7%E5%88%B6%E5%8F%B0">情况 1：网页端 · 交互型 SPA / 本地控制台</a></td><td align="left">Vite + React 19 + coss ui (<code>@base-ui/react</code>) + Motion + Hono</td></tr><tr><td align="left">双击打开、离线可用、跨平台的桌面软件（Mac/Win/Linux）</td><td align="left"><a href="#%E6%83%85%E5%86%B5-2%E6%A1%8C%E9%9D%A2%E7%AB%AF%E8%B7%A8%E5%B9%B3%E5%8F%B0%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88%E5%BA%94%E7%94%A8">情况 2：桌面端 · 跨平台本地优先应用</a></td><td align="left">Tauri v2 + Rust (<code>rusqlite</code> / <code>ts-rs</code>) + React 19 + coss ui</td></tr><tr><td align="left">终端里运行的跨平台小工具，带键盘交互界面</td><td align="left"><a href="#%E6%83%85%E5%86%B5-3cli-%E7%AB%AFtypescript-%E5%91%BD%E4%BB%A4%E8%A1%8C--%E4%BA%A4%E4%BA%92%E5%BC%8F-tui">情况 3：CLI · TypeScript 命令行 + TUI</a></td><td align="left">TypeScript + Commander + Ink (React TUI) + esbuild + Vitest</td></tr><tr><td align="left">启动快、单文件分发、适合给 AI 自动调用的命令行工具</td><td align="left"><a href="#%E6%83%85%E5%86%B5-4cli-%E7%AB%AFrust-%E9%AB%98%E6%80%A7%E8%83%BD--agent-first-%E5%91%BD%E4%BB%A4%E8%A1%8C">情况 4：CLI · Rust 高性能 / Agent-First</a></td><td align="left">Rust + clap + serde + rusqlite</td></tr></tbody></table>
+<hr>
+<h2 id="一网页端web">一、网页端（Web）</h2>
+<h3 id="情况-1网页端交互型-spa--本地控制台">情况 1：网页端（交互型 SPA / 本地控制台）</h3>
+<p>适合在浏览器里用的交互小工具、数据看板，或者跑在本机的个人 Web 控制台。</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">#</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 项目需求：</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">[</span><span style="color:#B56959;--shiki-light-font-weight:bold;--shiki-dark:#C98A7D;--shiki-dark-font-weight:bold">项目名称，例如：我的日常数据看板</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 背景与沟通方式</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">我不是专业程序员，请你作为全栈工程师，带我一步步把它做出来。全程用大白话沟通，不要直接丢一堆专业术语或英文报错让我猜；需要我做决定、装软件或填密钥时，先停下来给我选项。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 这是什么</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">一句话说清它帮谁解决什么问题，例如：一个在电脑浏览器里打开的本地整理工具，用来查看数据和记录日常条目</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 给谁用、在哪用</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">越具体越好，例如：主要我自己用，平时在电脑宽屏浏览器打开，偶尔也会把窗口缩窄看</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 现在的痛点</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">为什么要做它，例如：平时信息散落在不同地方，找起来很麻烦，用现成软件又太重或担心数据传到云端</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版必须有的功能（3 个以内，越小越容易成）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [功能 1：写清楚“做什么、看到什么”]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [功能 2：写清楚“做什么、看到什么”]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [功能 3：写清楚“做什么、看到什么”]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版明确不要</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[提前说清边界，避免 AI 乱加功能，例如：不要登录注册，不要云端同步，不要广告和复杂权限系统]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 长什么样</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[给感觉或参考，例如：简洁干净的 Bento 大圆角卡片风格，支持浅色和深色切换，重点信息一眼能看到，数字等宽对齐]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 怎么算做完（验收标准）</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[写一个你能亲自点一遍的场景，例如：我打开网页新增 3 条记录，刷新浏览器后数据还在，搜关键词能立刻找到对应那条]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 数据保存方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 界面偏好（如主题、筛选状态）保存在浏览器 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">localStorage</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">；</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 业务数据存在本地 JSON 文件或 SQLite 数据库里，刷新和重启都不丢；</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 本地服务默认仅本机访问（</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">127.0.0.1</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">），如用到 API Key 只放 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">.env</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 并加入 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">.gitignore</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，不写死在代码里。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 技术栈与组件库</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">前端基础</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Vite（https://vite.dev / https://github.com/vitejs/vite）+ React 19（https://react.dev / https://github.com/facebook/react）+ TypeScript</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">样式</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Tailwind CSS v4（</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">@tailwindcss/vite</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，https://tailwindcss.com / https://github.com/tailwindlabs/tailwindcss），使用语义化 CSS 变量支持浅色/深色主题</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">组件库</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：coss ui（https://coss.com/ui/docs / https://github.com/cosscom/ui）+ Base UI（</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">@base-ui/react</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，https://base-ui.com / https://github.com/mui/base-ui）+ </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">class-variance-authority</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> + </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">clsx</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> + </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">tailwind-merge</span><span style="color:#999999;--shiki-dark:#666666">`</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">图标与动效</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> Lucide React（https://lucide.dev / https://github.com/lucide-icons/lucide）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> Morphicons（状态切换形变图标，https://github.com/guillermolg00/morphicons）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> Motion（</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">motion/react</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，https://motion.dev / https://github.com/motiondivision/motion）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">本地轻量后端（按需）</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Bun（https://bun.sh / https://github.com/oven-sh/bun）或 Node.js + Hono（https://hono.dev / https://github.com/honojs/hono）+ Zod（https://zod.dev / https://github.com/colinhacks/zod）</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 做事方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">先不要写代码</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">。先检查我这台电脑缺不缺 Node.js / Bun / Git（缺就给我可复制的安装命令），然后用 5–8 句大白话复述需求、列出目录结构和分步计划，等我确认再动手。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 确认后再分步开发，每完成一步给我可直接复制的启动命令和浏览器访问地址。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 自动初始化本地 Git 仓库方便随时回退，未经我同意不要 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">git push</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 或删文件。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">4.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 做完后跑通类型检查、测试与构建，按上面的验收标准自检一遍再告诉我结果。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">5.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 在项目根目录建 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">AGENTS.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 和 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">DESIGN.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，记下项目约定、设计规范和常用启动/检查命令，后续开工前先读它们。</span></span></code></pre>
+<hr>
+<h2 id="二桌面端desktop">二、桌面端（Desktop）</h2>
+<h3 id="情况-2桌面端跨平台本地优先应用">情况 2：桌面端（跨平台本地优先应用）</h3>
+<p>适合做成安装包、双击就能离线运行的桌面软件（支持 macOS、Windows 和 Linux），安装包小、启动快，数据只存在本机。</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">#</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 项目需求：</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">[</span><span style="color:#B56959;--shiki-light-font-weight:bold;--shiki-dark:#C98A7D;--shiki-dark-font-weight:bold">项目名称，例如：离线知识卡片工作台</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 背景与沟通方式</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">我不是专业程序员，请你作为桌面应用工程师，带我一步步把它做出来。全程用大白话沟通；需要装环境、给权限或做决定时，先停下来给我明确的操作步骤。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 这是什么</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">一句话说清它帮谁解决什么问题，例如：一个离线可用的跨平台桌面笔记与卡片工作台，支持快速记录、分类和全文搜索</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 给谁用、在哪用</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[越具体越好，例如：主要我自己用，需要同时兼容 macOS 和 Windows 桌面端]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 现在的痛点</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">为什么要做它，例如：网页工具断网打不开、响应慢，传统桌面软件又太占内存，或者担心数据存在别人服务器上</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版必须有的功能（3 个以内，越小越容易成）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [功能 1：例如左侧分类栏 + 中间列表 + 右侧详情编辑]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [功能 2：例如本地中文全文搜索]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [功能 3：例如删除先进入回收站，支持一键恢复和导出备份]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版明确不要</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[提前说清边界，避免 AI 乱加功能，例如：不要云端账号与多端同步，不要插件市场，不要自定义皮肤编辑器]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 长什么样</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">给感觉或参考，例如：界面干净、信息密度适中的三栏桌面布局，支持浅色/深色主题和常用键盘快捷键</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 怎么算做完（验收标准）</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[写一个你能亲自点一遍的场景，例如：新建 3 条带中文标题和正文的记录，彻底关掉软件重新打开后记录都在，在搜索框输入中文关键词能立刻搜出来]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 数据保存方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 全部业务数据存在本机 SQLite 数据库里（放到系统标准的应用数据目录，兼容 macOS / Windows / Linux），支持离线使用和导出备份；</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 如用到 API Key 等敏感信息，优先使用操作系统原生凭据库（Keychain / Windows Credential Manager）保存，不写进明文文件。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 技术栈与组件库</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">桌面壳与后端核心</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Tauri v2（https://v2.tauri.app / https://github.com/tauri-apps/tauri）+ Rust（https://www.rust-lang.org）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 数据库与异步：rusqlite（https://github.com/rusqlite/rusqlite）、Tokio（https://tokio.rs / https://github.com/tokio-rs/tokio）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 本地开发桥接（按需）：Axum（https://github.com/tokio-rs/axum），支持用浏览器快速调试前端界面</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 前后端类型同步：ts-rs（https://github.com/Aleph-Alpha/ts-rs）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 错误与凭据：thiserror（https://github.com/dtolnay/thiserror）、keyring（https://github.com/open-source-credentials/keyring-rs）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">前端界面</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Vite（https://vite.dev）+ React 19（https://react.dev）+ TypeScript + Tailwind CSS v4（https://tailwindcss.com）+ TanStack Query（https://tanstack.com/query）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">组件库</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> coss ui（https://coss.com/ui/docs / https://github.com/cosscom/ui）+ Base UI（</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">@base-ui/react</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，https://base-ui.com / https://github.com/mui/base-ui）+ </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">class-variance-authority</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> + </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">clsx</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> + </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">tailwind-merge</span><span style="color:#999999;--shiki-dark:#666666">`</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> Lucide React（https://lucide.dev / https://github.com/lucide-icons/lucide）、Sonner Toast（https://github.com/emilkowalski/sonner）、Motion（https://motion.dev）</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 做事方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">先不要写代码</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">。先帮我检查本机是否已装好 Node.js、pnpm、Rust 和系统编译工具（缺就给可复制的安装命令），再用 5–8 句大白话复述需求、列出架构分工和分步计划，等我确认。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 确认后先搭好 Rust 核心与数据库，再搭前端界面；前端通过统一服务层调用后端，同时支持浏览器快速预览与 Tauri 原生窗口运行。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 处理中文等文本时注意 UTF-8 字符安全；自动初始化本地 Git 仓库，未经我同意不要 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">git push</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">4.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 做完后跑通前后端类型检查、编译与测试，按验收标准自检一遍再告诉我怎么启动和试用。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">5.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 在根目录创建 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">AGENTS.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">、</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">CONTEXT.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 和 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">DESIGN.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，方便后续迭代。</span></span></code></pre>
+<hr>
+<h2 id="三cli-端命令行工具">三、CLI 端（命令行工具）</h2>
+<h3 id="情况-3cli-端typescript-命令行--交互式-tui">情况 3：CLI 端（TypeScript 命令行 + 交互式 TUI）</h3>
+<p>适合做跨平台终端小工具、自动化批处理脚本，或者带键盘上下选择界面的命令行工具，也方便直接给 AI Agent 调用。</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">#</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 项目需求：[项目名称与命令名，例如：配置同步助手 / 命令名：mytool]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 背景与沟通方式</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">我不太熟命令行工具的工程搭建，请你带我一步步做出来。全程用大白话说明每一步在做什么；每写完一个命令，直接给我一条能贴进终端试跑的示例命令。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 这是什么</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">一句话说清它帮谁解决什么问题，例如：一个在终端里运行的批量整理与配置同步工具</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 给谁用、在哪用</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[越具体越好，例如：我自己平时在 macOS / Windows 终端里用，后续也会让 Claude Code 或 Codex 自动调用它]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 现在的痛点</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">为什么要做它，例如：手动反复改文件容易漏掉或改坏，想用一条命令稳妥处理</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版必须有的功能（3 个以内，越小越容易成）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [查询类命令，例如：</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">mytool list</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 查看当前项目/条目清单]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [检查类命令，例如：</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">mytool doctor</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 检查配置有没有缺失或错误]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [执行类命令，例如：</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">mytool apply</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 一键同步或应用修改]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版明确不要</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[提前说清边界，避免 AI 乱加功能，例如：不要远程服务器，不要账号登录，不要自动执行 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">git push</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 或不可逆删除]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 长什么样</span></span>
+<span class="line"><span style="color:#999999;--shiki-dark:#666666">[</span><span style="color:#B56959;--shiki-dark:#C98A7D">输出与交互，例如：平时输出整齐好读；需要多选时支持方向键上下勾选；报错时直接给出修复建议或下一步命令</span><span style="color:#999999;--shiki-dark:#666666">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 怎么算做完（验收标准）</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[写一个你能亲自试一遍的场景，例如：运行 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">mytool --help</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 能看到清晰说明；运行 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">mytool apply --dry-run</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 只打印预览不改任何文件；真实运行后文件按预期更新]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 数据保存方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 配置和状态存在本地 JSON 文件里（放到系统标准的用户配置目录，兼容 macOS / Windows / Linux）；</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 修改本地文件时先预览（支持 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">--dry-run</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">），写入时避免写坏原文件。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 技术栈与组件库</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">运行时与构建</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Node.js（>= 22）+ TypeScript + tsx（https://github.com/privatenumber/tsx）+ esbuild（https://esbuild.github.io / https://github.com/evanw/esbuild）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">CLI 与终端界面</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 命令解析：Commander.js（https://github.com/tj/commander.js）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 交互式终端界面（按需）：Ink（https://github.com/vadimdemedes/ink）+ React 19（https://react.dev）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">测试</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Vitest（https://vitest.dev / https://github.com/vitest-dev/vitest）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">Agent 友好约定</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：核心命令支持 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">--json</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 机器可读输出与 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">--dry-run</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 预览，并附带一份 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">SKILL.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 说明如何调用。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 做事方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">先不要写代码</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">。先检查本机 Node.js 版本（缺或版本低先给安装命令），再用 5–8 句大白话复述需求、列出子命令清单和分步计划，等我确认。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 确认后按“核心逻辑 → 存储 → 命令行入口”分层实现，测试一律在临时目录跑，不污染我电脑的真实文件。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 做完后跑通打包、单元测试和真实命令冒烟测试，按验收标准自检后再给我可直接复制试跑的命令。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">4.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 在根目录创建 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">AGENTS.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 和 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">README.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，说明怎么安装、运行和测试。</span></span></code></pre>
+<hr>
+<h3 id="情况-4cli-端rust-高性能--agent-first-命令行">情况 4：CLI 端（Rust 高性能 / Agent-First 命令行）</h3>
+<p>适合看重启动速度、想编译成单个可执行文件随处运行（不用装 Node 或 Python），或者专门给 AI Agent 安全读写的命令行工具。</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">#</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 项目需求：[项目名称与命令名，例如：本地索引检索工具 / 命令名：fastindex]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 背景与沟通方式</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">我不太懂 Rust 语法和工程配置，请你作为系统工程师带我一步步做出来。全程用大白话沟通；本机缺 Rust 环境就先给安装命令；每完成一步给我一条能直接贴进终端跑的测试命令。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 这是什么</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[一句话说清它帮谁解决什么问题，例如：一个快速的本地文件/条目索引与检索命令行工具，我自己在终端能用，AI 也能安全调用它读写数据]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 给谁用、在哪用</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[越具体越好，例如：给我在 macOS / Windows 终端使用，同时作为本地 AI Agent 的安全命令行入口]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 现在的痛点</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[为什么要做它，例如：脚本工具启动慢、换台电脑还要配半天环境；而且 AI 自动操作数据时容易把数据写乱]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版必须有的功能（3 个以内，越小越容易成）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [查询类命令，例如：</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">fastindex list</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> / </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">search &#x3C;关键词></span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，快速查询本地数据]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [写入类命令，例如：</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">fastindex add</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> / </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">update</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">，安全新增或修改数据]</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> [自描述命令（建议保留）：</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">fastindex contract --json</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 与 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">fastindex skill</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 第一版明确不要</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[提前说清边界，避免 AI 乱加功能，例如：不要复杂全屏终端界面，不要网络同步，不要无确认的永久清空命令]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 长什么样</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[输出风格，例如：普通模式下输出整齐的纯文本列表；加上 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">--json</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 后输出干净的 JSON，不夹杂多余的提示文字]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 怎么算做完（验收标准）</span></span>
+<span class="line"><span style="color:#393A34;--shiki-dark:#DBD7CAEE">[写一个你能亲自试一遍的场景，例如：在终端依次运行“预览新增（--dry-run）→ 真正新增一条中文数据 → 搜索该中文关键词”，结果全部准确无报错]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 数据保存方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 使用本地 SQLite 数据库或 JSON 文件存储（放到系统标准的用户数据目录，兼容 macOS / Windows / Linux）；</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 写入类命令默认支持 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">--dry-run</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 预览，并做好并发与重复执行保护。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 技术栈与组件库</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">语言与核心库</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：Rust（https://www.rust-lang.org）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 参数解析：clap（https://github.com/clap-rs/clap）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 序列化：serde + serde_json（https://serde.rs / https://github.com/serde-rs/serde）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 错误处理：thiserror（https://github.com/dtolnay/thiserror）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 本地存储（按需）：rusqlite（https://github.com/rusqlite/rusqlite）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">  -</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 异步运行时（按需）：Tokio（https://tokio.rs / https://github.com/tokio-rs/tokio）</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">-</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">Agent 友好约定</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">：核心查询支持 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">--json</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 输出与结果裁剪（如 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">--limit</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">），不同错误返回清晰退出码，处理中文时保证 UTF-8 字符安全。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">##</span><span style="color:#1C6B48;--shiki-light-font-weight:bold;--shiki-dark:#4D9375;--shiki-dark-font-weight:bold"> 做事方式</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">1.</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold"> **</span><span style="color:#393A34;--shiki-light-font-weight:bold;--shiki-dark:#DBD7CAEE;--shiki-dark-font-weight:bold">先不要写代码</span><span style="color:#999999;--shiki-light-font-weight:bold;--shiki-dark:#666666;--shiki-dark-font-weight:bold">**</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">。先检查本机有没有装 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">rustc</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 和 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">cargo</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">（没装先给官方 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">rustup</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 安装命令），再用 5–8 句大白话复述需求、列出命令树和分步计划，等我确认。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">2.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 确认后把核心逻辑与命令行入口分开写，测试一律使用临时目录，不污染本机真实数据。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">3.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 做完后跑通 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">cargo fmt --check</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">、</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">cargo clippy</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">、</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">cargo test</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 与真实命令冒烟测试，按验收标准自检后再给我可直接复制试跑的示例命令。</span></span>
+<span class="line"><span style="color:#A65E2B;--shiki-dark:#D4976C">4.</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 在根目录创建 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">AGENTS.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">、</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">README.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE"> 和 </span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">skills/&#x3C;cli>/SKILL.md</span><span style="color:#999999;--shiki-dark:#666666">`</span><span style="color:#393A34;--shiki-dark:#DBD7CAEE">。</span></span></code></pre>
+<hr>
+<h2 id="附推荐搭配的开源-skills-仓库可选">附：推荐搭配的开源 Skills 仓库（可选）</h2>
+<p>如果你用的是支持 Skills 的 Coding Agent（如 Claude Code、Codex、Cursor），发完上面的提示词后，可以按需装几组开源 Skills，用来辅助需求澄清、前端细节调整和页面验收：</p>
+<ul>
+<li><strong>需求澄清、TDD 与架构审查</strong>：<code>mattpocock/skills</code>（含 <code>grill-me</code>、<code>to-spec</code>、<code>domain-modeling</code>、<code>codebase-design</code>、<code>tdd</code>、<code>code-review</code>、<code>diagnosing-bugs</code>）→ <a href="https://github.com/mattpocock/skills">GitHub</a></li>
+<li><strong>前端设计工程与微交互动效</strong>：<code>emilkowalski/skills</code>（含 <code>emil-design-eng</code>、<code>animate</code>、<code>animation-performance</code>、<code>pick-ui-library</code>）→ <a href="https://github.com/emilkowalski/skills">GitHub</a></li>
+<li><strong>界面视觉与一致性调整</strong>：<code>pbakaus/impeccable</code> → <a href="https://github.com/pbakaus/impeccable">GitHub</a></li>
+<li><strong>OKLCH 语义调色板</strong>：<code>jakubkrehel/oklch-skill</code> → <a href="https://github.com/jakubkrehel/oklch-skill">GitHub</a></li>
+<li><strong>浏览器自动化与页面验收</strong>：<code>ego-browser</code>（随 ego lite 安装自带）→ <a href="https://lite.ego.app/">ego lite 下载</a></li>
+</ul></div><footer class="article-footer prose slide-enter-content"><p class="terminal-line"><span class="terminal-prompt">&gt;</span><a href="/posts/">cd ..</a></p></footer></article></div><footer class="site-footer" data-pagefind-ignore><div class="page-shell"><p class="footer-copy"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>2021-PRESENT © Vint</p></div></footer></main><div class="image-lightbox" data-image-lightbox hidden aria-hidden="true"><div class="image-lightbox-backdrop" data-image-lightbox-close></div><div class="image-lightbox-panel" data-image-lightbox-panel><img class="image-lightbox-media" data-image-lightbox-media alt=""><div class="image-lightbox-caption" data-image-lightbox-caption hidden></div></div></div><script>
+  const lightbox = document.querySelector("[data-image-lightbox]");
+  const lightboxMedia = document.querySelector("[data-image-lightbox-media]");
+  const lightboxCaption = document.querySelector("[data-image-lightbox-caption]");
+  const zoomRoot = document.documentElement;
+  const zoomableSelector = ".prose img, img[data-lightbox-image]";
+
+  const isZoomableImage = (node) =>
+    node instanceof HTMLImageElement &&
+    !node.closest("[data-image-lightbox]") &&
+    (node.hasAttribute("data-lightbox-image") || (node.closest(".prose") && !node.closest("a[href]")));
+
+  const resolveZoomableImage = (target) => {
+    if (isZoomableImage(target)) {
+      return target;
+    }
+
+    if (!(target instanceof Element)) {
+      return null;
+    }
+
+    const triggerImage = target.closest("[data-lightbox-trigger]")?.querySelector("img");
+    return isZoomableImage(triggerImage) ? triggerImage : null;
+  };
+
+  const getCaption = (image) => {
+    const customCaption = image.dataset.lightboxCaption?.trim();
+    if (customCaption) return customCaption;
+
+    const figureCaption = image.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
+    return figureCaption || image.getAttribute("alt") || image.getAttribute("title") || "";
+  };
+
+  const syncZoomableImages = () => {
+    document.querySelectorAll(zoomableSelector).forEach((image) => {
+      if (!(image instanceof HTMLImageElement)) return;
+
+      const zoomable = isZoomableImage(image);
+      const trigger = image.closest("[data-lightbox-trigger]");
+
+      image.classList.toggle("zoomable-media", zoomable);
+      trigger?.classList.toggle("zoomable-media", zoomable);
+
+      if (zoomable && !trigger) {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", getCaption(image) || "Open image preview");
+      } else {
+        image.removeAttribute("tabindex");
+        image.removeAttribute("role");
+        image.removeAttribute("aria-label");
+      }
+    });
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || !lightboxMedia || !lightboxCaption) return;
+
+    lightbox.hidden = true;
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxMedia.removeAttribute("src");
+    lightboxMedia.alt = "";
+    lightboxCaption.textContent = "";
+    lightboxCaption.hidden = true;
+    zoomRoot.classList.remove("is-image-zoomed");
+  };
+
+  const openLightbox = (image) => {
+    if (!lightbox || !lightboxMedia || !lightboxCaption) return;
+
+    const source = image.dataset.lightboxSrc || image.currentSrc || image.src;
+    const caption = getCaption(image);
+
+    if (!source) return;
+
+    lightboxMedia.src = source;
+    lightboxMedia.alt = image.alt || "";
+    lightboxCaption.textContent = caption;
+    lightboxCaption.hidden = !caption;
+    lightbox.hidden = false;
+    lightbox.setAttribute("aria-hidden", "false");
+    zoomRoot.classList.add("is-image-zoomed");
+  };
+
+  syncZoomableImages();
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+
+    if (target instanceof Element && target.closest("[data-image-lightbox-close]")) {
+      closeLightbox();
+      return;
+    }
+
+    if (
+      !lightbox?.hidden &&
+      target instanceof Element &&
+      !target.closest("[data-image-lightbox-media]") &&
+      !target.closest("[data-image-lightbox-caption]")
+    ) {
+      closeLightbox();
+      return;
+    }
+
+    const image = resolveZoomableImage(target);
+    if (!image) {
+      return;
+    }
+
+    if (target instanceof Element && target.closest("a[href]")?.contains(image)) {
+      return;
+    }
+
+    event.preventDefault();
+    openLightbox(image);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeLightbox();
+      return;
+    }
+
+    if (event.key !== "Enter" && event.key !== " ") {
+      return;
+    }
+
+    const image = resolveZoomableImage(event.target);
+    if (!image) {
+      return;
+    }
+
+    event.preventDefault();
+    openLightbox(image);
+  });
+</script><div class="search-shell" data-search-shell hidden><div class="search-backdrop" data-search-close></div><section class="search-panel" aria-label="Search" role="dialog" aria-modal="true"><div class="search-panel-head"><p class="search-panel-title">Search the archive</p><button class="search-close" type="button" data-search-close aria-label="Close search">×</button></div><div class="search-status" data-search-status>Loading the search index...</div><div id="search" class="pagefind-host"></div></section></div><script>
+  const resolveSearchNodes = () => ({
+    shell: document.querySelector("[data-search-shell]"),
+    statusNode: document.querySelector("[data-search-status]"),
+    host: document.querySelector("#search")
+  });
+
+  const loadScript = (src) =>
+    new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) {
+        resolve(existing);
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => resolve(script);
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+
+  const loadStyle = (href) => {
+    if (document.querySelector(`link[href="${href}"]`)) {
+      return;
+    }
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  };
+
+  const loadAssets = async () => {
+    if (!window.__searchAssetsPromise) {
+      window.__searchAssetsPromise = (async () => {
+        loadStyle("/pagefind/pagefind-ui.css");
+        await loadScript("/pagefind/pagefind-ui.js");
+
+        if (!window.PagefindUI) {
+          throw new Error("PagefindUI unavailable");
+        }
+      })();
+    }
+
+    return window.__searchAssetsPromise;
+  };
+
+  const initSearch = async () => {
+    const { host, statusNode } = resolveSearchNodes();
+
+    if (!host || !statusNode || host.dataset.searchInitialized === "true") {
+      return;
+    }
+
+    try {
+      await loadAssets();
+
+      new window.PagefindUI({
+        element: "#search",
+        showImages: false,
+        showSubResults: true,
+        excerptLength: 16,
+        resetStyles: false
+      });
+      statusNode.textContent = "Search across titles, tags, summaries, and article content.";
+      host.dataset.searchInitialized = "true";
+    } catch (error) {
+      statusNode.textContent =
+        "Search assets failed to load. Run npm run build to refresh the Pagefind bundle.";
+    }
+  };
+
+  const show = async () => {
+    const { shell } = resolveSearchNodes();
+    if (!shell) return;
+
+    shell.hidden = false;
+    document.documentElement.classList.add("is-search-open");
+    await initSearch();
+  };
+
+  const hide = () => {
+    const { shell } = resolveSearchNodes();
+    if (!shell) return;
+
+    shell.hidden = true;
+    document.documentElement.classList.remove("is-search-open");
+  };
+
+  const initializeSearchDialog = () => {
+    const { shell } = resolveSearchNodes();
+
+    if (shell?.hidden !== false) {
+      document.documentElement.classList.remove("is-search-open");
+    }
+  };
+
+  initializeSearchDialog();
+
+  if (window.__searchDialogListenersBound !== true) {
+    window.__searchDialogListenersBound = true;
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      if (target.closest("[data-search-close]")) {
+        hide();
+        return;
+      }
+
+      if (target.closest("[data-search-open]")) {
+        void show();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        hide();
+      }
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        void show();
+      }
+    });
+
+    document.addEventListener("astro:page-load", initializeSearchDialog);
+  }
+</script></body></html>

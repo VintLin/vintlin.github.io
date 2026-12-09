@@ -1,0 +1,788 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050505"><script>
+  !function () {
+    const storageKey = "vint-color-scheme";
+    const darkThemeColor = "#050505";
+    const lightThemeColor = "#fafaf9";
+    const normalizeTheme = (theme) => theme === "light" ? "light" : "dark";
+
+    const createThemeController = () => {
+      const read = () => {
+        try {
+          return normalizeTheme(localStorage.getItem(storageKey));
+        } catch {
+          return "dark";
+        }
+      };
+
+      const apply = (doc, theme) => {
+        const normalizedTheme = normalizeTheme(theme);
+        const isDark = normalizedTheme === "dark";
+        doc.documentElement.classList.toggle("dark", isDark);
+        doc
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", isDark ? darkThemeColor : lightThemeColor);
+        doc.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+          button.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light theme" : "Switch to dark theme"
+          );
+        });
+      };
+
+      const persist = (theme) => {
+        const normalizedTheme = normalizeTheme(theme);
+
+        try {
+          localStorage.setItem(storageKey, normalizedTheme);
+        } catch {}
+
+        return normalizedTheme;
+      };
+
+      const controller = { apply, persist, read };
+
+      document.addEventListener("astro:before-swap", (event) => {
+        controller.apply(event.newDocument, controller.read());
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === storageKey) {
+          controller.apply(document, event.newValue);
+          document.dispatchEvent(new Event("vint:theme-storage-change"));
+        }
+      });
+
+      return controller;
+    };
+
+    const theme = window.__vintTheme || createThemeController();
+    window.__vintTheme = theme;
+    theme.apply(document, theme.read());
+  }();
+</script><title>pstack 新手入门指南 | Vint</title><meta name="description" content="面向初学者的 pstack 实战教程：讲清 pstack 是什么、为什么能减少 AI 垃圾代码、如何在 Cursor / Claude Code / Codex 中快速安装配置，以及从「一个入口 + 几个高频命令」开始上手的完整用法。"><meta name="generator" content="Astro v7.4.7"><link rel="icon" href="/img/icon/favicon.png"><link rel="shortcut icon" href="/img/icon/favicon.png"><link rel="apple-touch-icon" href="/img/icon/favicon.png"><link rel="alternate" type="application/rss+xml" title="Vint RSS" href="/rss.xml"><meta property="og:title" content="pstack 新手入门指南 | Vint"><meta property="og:description" content="面向初学者的 pstack 实战教程：讲清 pstack 是什么、为什么能减少 AI 垃圾代码、如何在 Cursor / Claude Code / Codex 中快速安装配置，以及从「一个入口 + 几个高频命令」开始上手的完整用法。"><meta property="og:type" content="article"><meta property="og:image" content="https://vintlin.com/og-default.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="pstack 新手入门指南 | Vint"><meta name="twitter:description" content="面向初学者的 pstack 实战教程：讲清 pstack 是什么、为什么能减少 AI 垃圾代码、如何在 Cursor / Claude Code / Codex 中快速安装配置，以及从「一个入口 + 几个高频命令」开始上手的完整用法。"><meta name="twitter:image" content="https://vintlin.com/og-default.svg"><link rel="canonical" href="https://vintlin.com/posts/pstack-beginner-guide/"><script defer data-domain="vintlin.com" src="https://plausible.io/js/script.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"pstack 新手入门指南","description":"面向初学者的 pstack 实战教程：讲清 pstack 是什么、为什么能减少 AI 垃圾代码、如何在 Cursor / Claude Code / Codex 中快速安装配置，以及从「一个入口 + 几个高频命令」开始上手的完整用法。","datePublished":"2026-12-04T03:50:00.000Z","inLanguage":"zh-CN","url":"https://vintlin.com/posts/pstack-beginner-guide/","image":["https://vintlin.com/og-default.svg"],"author":{"@type":"Person","name":"Vint","url":"https://vintlin.com/about/"},"publisher":{"@type":"Person","name":"Vint"}}</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><link rel="stylesheet" href="/_astro/BaseLayout.C1CrfmAy.css"></head><body data-background-visible="false"><div data-astro-transition-persist="astro-uhbqetr2-1" class="noise-drift-background" data-noise-drift-root aria-hidden="true" data-astro-cid-nd45e25i><canvas data-noise-drift-background data-astro-cid-nd45e25i></canvas></div><script type="module" src="/_astro/NoiseDriftBackground.astro_astro_type_script_index_0_lang.DGK_Kses.js"></script><header data-astro-transition-persist="site-header" class="site-header" data-pagefind-ignore><a class="brand-mark" href="/" aria-label="Vint home" data-astro-prefetch="viewport" data-header-nav-check data-header-home-link style="--brand-icon: url(&quot;/img/icon/icon_web.svg&quot;)"><span class="brand-mark-icon" aria-hidden="true"></span></a><nav class="site-nav" aria-label="Primary"><div class="site-nav-spacer"></div><div class="site-nav-links"><a href="/projects/" class="nav-link" data-nav-icon="/icons/project.svg" data-astro-prefetch="viewport" data-header-nav-check="true" data-header-nav-link="true" data-nav-match="[&quot;/projects/&quot;]"><span class="nav-link-label">Project</span><img class="nav-link-icon" src="/icons/project.svg" alt="" aria-hidden="true"></a><a href="/posts/" class="nav-link is-active" data-nav-icon="/icons/post.svg" data-astro-prefetch="viewport" data-header-nav-check="true" data-header-nav-link="true" data-nav-match="[&quot;/posts/&quot;,&quot;/notes/&quot;]"><span class="nav-link-label">Post</span><img class="nav-link-icon" src="/icons/post.svg" alt="" aria-hidden="true"></a><a href="/photos/" class="nav-link" data-nav-icon="/icons/photo.svg" data-astro-prefetch="viewport" data-header-nav-check="true" data-header-nav-link="true" data-nav-match="[&quot;/photos/&quot;]"><span class="nav-link-label">Photo</span><img class="nav-link-icon" src="/icons/photo.svg" alt="" aria-hidden="true"></a><a href="https://github.com/VintLin" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" class="nav-link" data-nav-icon="/icons/github.svg"><span class="nav-link-label">GitHub</span><img class="nav-link-icon" src="/icons/github.svg" alt="" aria-hidden="true"></a><a class="nav-link nav-icon-link rss-icon" href="/rss.xml" aria-label="Subscribe to RSS" data-header-nav-check><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM96 136c0-13.3 10.7-24 24-24 137 0 248 111 248 248 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-110.5-89.5-200-200-200-13.3 0-24-10.7-24-24zm0 96c0-13.3 10.7-24 24-24 83.9 0 152 68.1 152 152 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-57.4-46.6-104-104-104-13.3 0-24-10.7-24-24zm0 120a32 32 0 1 1 64 0 32 32 0 1 1-64 0z"></path></svg></a><button class="nav-link nav-icon-link theme-toggle mode-icon" type="button" data-theme-toggle aria-label="Switch to light theme"><svg class="light-mode" viewBox="0 -32 576 576" fill="currentColor" aria-hidden="true" focusable="false"><path d="M288-32c8 0 15.4 4 19.9 10.6l58.8 87.4 103.4-20.2c7.8-1.5 15.9.9 21.6 6.6s8.1 13.8 6.6 21.6L478 177.3 565.4 236.1C572 240.5 576 248 576 256s-4 15.4-10.6 19.9L478 334.7 498.2 438c1.5 7.8-.9 15.9-6.6 21.6s-13.8 8.1-21.6 6.6L366.7 446 307.9 533.4C303.4 540 296 544 288 544s-15.4-4-19.9-10.6L209.3 446 105.9 466.2c-7.8 1.5-15.9-.9-21.6-6.6s-8.1-13.8-6.6-21.6L98 334.7 10.6 275.9C4 271.4 0 264 0 256s4-15.4 10.6-19.9L98 177.3 77.8 73.9c-1.5-7.8.9-15.9 6.6-21.6s13.8-8.1 21.6-6.6l103.3 20.2 58.8-87.4 1.8-2.3C274.4-29 281-32 288-32zm-47.8 138c-5.4 8-15 12-24.5 10.2l-84-16.4 16.4 84c1.8 9.5-2.2 19.1-10.2 24.5L67 256l71 47.8c8 5.4 12 15 10.2 24.5l-16.4 84 84-16.4 3.5-.4c8.3-.4 16.3 3.6 21 10.6l47.8 71 47.8-71 2.2-2.8c5.6-6.1 14-9 22.3-7.3l84 16.4-16.4-84c-1.8-9.5 2.2-19.1 10.2-24.5l71-47.8-71-47.8c-8-5.4-12-15-10.2-24.5l16.4-84-84 16.4c-9.5 1.8-19.1-2.2-24.5-10.2l-47.8-71-47.8 71zM288 376a120 120 0 1 1 0-240 120 120 0 1 1 0 240zm0-192a72 72 0 1 0 0 144 72 72 0 1 0 0-144z"></path></svg><svg class="dark-mode" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M239.3 48.7C132.2 57.2 48 146.8 48 256c0 114.9 93.1 208 208 208 33.3 0 64.7-7.8 92.6-21.7C245.2 418.9 168 326.5 168 216c0-65.8 27.4-125.1 71.3-167.3zM0 256C0 114.6 114.6 0 256 0c19.4 0 38.4 2.2 56.7 6.3 9.9 2.2 17.3 10.5 18.5 20.5s-4 19.8-13.1 24.4C257.5 81.4 216 143.9 216 216c0 101.6 82.4 184 184 184 5 0 9.9-.2 14.8-.6 10.1-.8 19.6 4.8 23.8 14.1s2 20.1-5.3 27.1C387.3 484.8 324.8 512 256 512 114.6 512 0 397.4 0 256z"></path></svg></button><button class="nav-link nav-icon-link search-icon" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg></button></div></nav></header><script>
+  (() => {
+  const root = document.documentElement;
+  const theme = window.__vintTheme;
+  const themeTransitionState = window.__vintThemeTransitionState || {
+    generation: 0,
+    running: false,
+    transition: null,
+    animation: null,
+    listenersBound: false
+  };
+  window.__vintThemeTransitionState = themeTransitionState;
+
+  const normalizePathname = (pathname) => {
+    if (!pathname || pathname === "/") {
+      return "/";
+    }
+
+    return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  };
+
+  const bindHeaderLinkGuards = () => {
+    const headerLinks = document.querySelectorAll("[data-header-nav-check]");
+
+    headerLinks.forEach((link) => {
+      if (link.dataset.headerNavBound === "true") {
+        return;
+      }
+
+      link.dataset.headerNavBound = "true";
+      link.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        const href = link.getAttribute("href");
+
+        if (!href) {
+          return;
+        }
+
+        const targetUrl = new URL(href, window.location.href);
+        const currentPath = normalizePathname(window.location.pathname);
+        const targetPath = normalizePathname(targetUrl.pathname);
+
+        if (targetUrl.origin === window.location.origin && currentPath === targetPath) {
+          event.preventDefault();
+        }
+      });
+    });
+  };
+
+  const syncHeaderActiveState = () => {
+    const currentPath = normalizePathname(window.location.pathname);
+    const homeLink = document.querySelector("[data-header-home-link]");
+    const navLinks = document.querySelectorAll("[data-header-nav-link]");
+
+    if (homeLink) {
+      if (currentPath === "/") {
+        homeLink.setAttribute("aria-current", "page");
+      } else {
+        homeLink.removeAttribute("aria-current");
+      }
+    }
+
+    navLinks.forEach((link) => {
+      const rawMatches = link.getAttribute("data-nav-match");
+      const matches = rawMatches ? JSON.parse(rawMatches) : [];
+      const isActive = matches.some((href) => {
+        const normalizedHref = normalizePathname(href);
+        return normalizedHref === "/"
+          ? currentPath === normalizedHref
+          : currentPath.startsWith(normalizedHref);
+      });
+
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const bindThemeButtons = () => {
+    const buttons = document.querySelectorAll("[data-theme-toggle]");
+
+    buttons.forEach((button) => {
+      if (button.dataset.themeBound === "true") {
+        return;
+      }
+
+      button.dataset.themeBound = "true";
+      button.addEventListener("click", () => {
+        if (themeTransitionState.running) {
+          return;
+        }
+
+        const next = root.classList.contains("dark") ? "light" : "dark";
+        animateThemeTransition(button, theme.persist(next));
+      });
+    });
+  };
+
+  const initializeHeader = () => {
+    theme.apply(document, theme.read());
+    bindHeaderLinkGuards();
+    bindThemeButtons();
+    syncHeaderActiveState();
+  };
+
+  const resolveThemeTransitionOrigin = (button) => {
+    if (!button.isConnected) {
+      return null;
+    }
+
+    const rect = button.getBoundingClientRect();
+    const buttonCenter = {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2
+    };
+
+    return rect.width > 0 && rect.height > 0 && Number.isFinite(buttonCenter.x) && Number.isFinite(buttonCenter.y)
+      ? buttonCenter
+      : null;
+  };
+
+  const resolveThemeTransitionRadius = ({ x, y }) =>
+    Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+  const setThemeButtonsBusy = (busy) => {
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.toggleAttribute("aria-disabled", busy);
+      button.toggleAttribute("aria-busy", busy);
+    });
+  };
+
+  const setBackgroundTransitionPaused = (paused) => {
+    window.__noiseDriftBackground?.setTransitionPaused(paused);
+  };
+
+  const stopThemeTransition = () => {
+    themeTransitionState.generation += 1;
+    themeTransitionState.running = false;
+
+    try {
+      themeTransitionState.animation?.cancel();
+    } catch {}
+
+    try {
+      themeTransitionState.transition?.skipTransition();
+    } catch {}
+
+    setBackgroundTransitionPaused(false);
+    themeTransitionState.animation = null;
+    themeTransitionState.transition = null;
+    setThemeButtonsBusy(false);
+  };
+
+  const finishThemeTransition = (generation) => {
+    if (themeTransitionState.generation !== generation) {
+      return;
+    }
+
+    themeTransitionState.running = false;
+    setBackgroundTransitionPaused(false);
+    themeTransitionState.animation = null;
+    themeTransitionState.transition = null;
+    setThemeButtonsBusy(false);
+  };
+
+  const animateThemeTransition = (button, nextMode) => {
+    const supportsViewTransition = typeof document.startViewTransition === "function";
+    const origin = resolveThemeTransitionOrigin(button);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!supportsViewTransition || !origin || reducedMotion) {
+      theme.apply(document, nextMode);
+      return;
+    }
+
+    const generation = themeTransitionState.generation + 1;
+    themeTransitionState.generation = generation;
+    themeTransitionState.running = true;
+    setThemeButtonsBusy(true);
+    setBackgroundTransitionPaused(true);
+
+    const radius = resolveThemeTransitionRadius(origin);
+    const originX = `${(origin.x / innerWidth) * 100}%`;
+    const originY = `${(origin.y / innerHeight) * 100}%`;
+    const from = `circle(0px at ${originX} ${originY})`;
+    const to = `circle(${radius}px at ${originX} ${originY})`;
+    const isExpanding = nextMode === "light";
+
+    let transition;
+    try {
+      transition = document.startViewTransition(() => theme.apply(document, nextMode));
+      themeTransitionState.transition = transition;
+    } catch {
+      theme.apply(document, nextMode);
+      finishThemeTransition(generation);
+      return;
+    }
+
+    transition.ready
+      .then(() => {
+        if (themeTransitionState.generation !== generation) return;
+        const animation = document.documentElement.animate(
+          { clipPath: isExpanding ? [from, to] : [to, from] },
+          {
+            duration: nextMode === "light" ? 400 : 370,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            composite: "replace",
+            fill: "both",
+            pseudoElement: isExpanding
+              ? "::view-transition-new(root)"
+              : "::view-transition-old(root)"
+          }
+        );
+        themeTransitionState.animation = animation;
+        return Promise.all([animation.finished, transition.finished]);
+      })
+      .catch(() => {
+        try {
+          transition.skipTransition();
+        } catch {}
+      })
+      .finally(() => finishThemeTransition(generation));
+  };
+
+  if (!themeTransitionState.listenersBound) {
+    themeTransitionState.listenersBound = true;
+    document.addEventListener("astro:before-swap", stopThemeTransition);
+    document.addEventListener("astro:page-load", initializeHeader);
+    document.addEventListener("vint:theme-storage-change", stopThemeTransition);
+  }
+
+  initializeHeader();
+  })();
+</script><main class="page-main" data-pagefind-body><div class="page-content"><article class="page-shell page-section"><header class="prose"><h1 class="page-title slide-enter" data-pagefind-meta="title">pstack 新手入门指南</h1><p class="article-meta slide-enter">2026年12月4日 · 15min ·中文</p><p class="page-summary slide-enter" data-pagefind-meta="excerpt">面向初学者的 pstack 实战教程：讲清 pstack 是什么、为什么能减少 AI 垃圾代码、如何在 Cursor / Claude Code / Codex 中快速安装配置，以及从「一个入口 + 几个高频命令」开始上手的完整用法。</p></header><div class="prose slide-enter-content"><p>平时用 AI 写代码时，很多人都有过同样的挫败感：它写得很快，但代码库也烂得很快——动不动跳过关键检查、留下半吊子注释和临时补丁、没真正运行过就自信汇报“已经修好了”；更头疼的是，每次新开一个对话窗口，你都得重新叮嘱一遍“先看结构、别乱加依赖、写完要跑测试”。</p>
+<p><strong><code>pstack</code></strong> 解决的就是这个问题。它是前 Meta / Netflix / Cursor 工程师、React 核心团队成员 Lauren Tan（<a href="https://x.com/poteto">@poteto</a>，中文社区常称“土豆姐”）开源的一套 <strong>Agent 工程技能插件</strong>（MIT 协议，上游托管于 <a href="https://github.com/cursor/plugins/tree/main/pstack"><code>cursor/plugins/pstack</code></a>）。</p>
+<p>刚听说 <code>pstack</code> 的人点进仓库，很容易被满屏的技能列表（几十个技能、22 个剧本、24 条工程原则）吓退。其实新手不用全部背下来，按下面这条最小路径走，三分钟就能上手。</p>
+<hr>
+<h2 id="一先搞懂一件事pstack-不是多开模板而是工程纪律">一、先搞懂一件事：pstack 不是“多开模板”，而是工程纪律</h2>
+<p>很多人对开源“Agent 神器”的第一印象是：装上之后就能同时开十几个 AI 帮我写代码，效率翻十倍。</p>
+<p>但 <code>pstack</code> 作者在官方 README 和实战指南里反复强调的一句话恰恰相反：</p>
+<blockquote>
+<p><strong>“把 20 个没校准的 AI 放进代码库，你得到的不是 20 倍效率，而是 20 倍未验证的垃圾代码。想跑得快，先把单个代理做深（If you want to go fast, go deep first）。”</strong></p>
+</blockquote>
+<p>整个 <code>pstack</code> 的设计，严格按下面三层顺序排列：</p>
+<p><img alt="pstack 的底层顺序：先做深单兵，再谈并行" loading="lazy" decoding="async" width="920" height="300" src="/_astro/01-pstack-three-layers.BTvkHnnH_ZPSQLm.svg"></p>
+<ol>
+<li><strong>第一层：先让 AI 能自己验证（管“对不对”）</strong>
+<ul>
+<li>如果 AI 改完代码自己不会启动、不会点界面、不会看报错，那最后还是得你肉眼帮它验收，<strong>人就成了整个流程的瓶颈</strong>。</li>
+<li>所以 <code>pstack</code> 把**验证技能（Verification Skill）**放在最底层：用一段小 CLI 工具和一份极简功能地图（Feature Map），让 AI 自己跑完测试、截图或抓性能数据再回来交差。</li>
+</ul>
+</li>
+<li><strong>第二层：再走规范流程（管“好不好”）</strong>
+<ul>
+<li>靠一个总入口 <code>/poteto-mode</code>，根据你的任务自动选好“标准剧本（Playbook）”和工程原则：先查清楚再动手、能跑小原型就不甩选择题给人、改完自动删废注释。</li>
+</ul>
+</li>
+<li><strong>第三层：最后才放大并行（管“快不快”）</strong>
+<ul>
+<li>只有前两层跑稳了，再用 <code>/swarm</code>（多切片并行）、<code>/arena</code>（多方案竞优）或过夜自动合并，才能放心地把并行规模拉起来。</li>
+</ul>
+</li>
+</ol>
+<p>理顺这三层顺序，就不会一上来乱开一堆子代理，把上下文和额度一起烧光。</p>
+<hr>
+<h2 id="二三分钟安装与初始化支持-cursor--claude-code--codex-等">二、三分钟安装与初始化（支持 Cursor / Claude Code / Codex 等）</h2>
+<p>虽然 <code>pstack</code> 最初是为 Cursor 和 Grok Bot 写的，但现在已经支持主流的几类桌面 Agent 工具，按你手头在用的环境选一种即可（下文命令参考当前 <code>0.15.51</code> 版本官方说明与独立镜像仓库）：</p>
+<h3 id="1-安装插件">1. 安装插件</h3>
+<ul>
+<li>
+<p><strong>如果你用 Cursor（原生支持最完整）</strong>：
+直接在 Cursor 聊天框里输入：</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/add-plugin pstack</span></span></code></pre>
+<blockquote>
+<p>小技巧：想让它完整用上 <code>deslop</code>、<code>control-cli</code>、<code>control-ui</code> 等配套工具，可以顺手再装一个 <code>cursor-team-kit</code> 插件；输入 <code>/poteto-mode</code> 时按 <code>Option + Enter</code>（Mac）或 <code>Alt + Enter</code>（Windows），可以把它钉成 <strong>Custom Mode</strong>，整段长对话每轮都保持生效。</p>
+</blockquote>
+</li>
+<li>
+<p><strong>如果你用 Claude Code（已官方内置支持）</strong>：
+在 Claude Code 里依次运行两条命令：</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/plugin marketplace add cursor/plugins</span></span>
+<span class="line"><span>/plugin install pstack@cursor-plugins</span></span></code></pre>
+<ul>
+<li><strong>注意前缀</strong>：Claude Code 会给插件命令加上 <code>pstack:</code> 前缀，所以后面提到的 <code>/setup-pstack</code> 和 <code>/poteto-mode</code>，在 Claude Code 里要写成 <code>/pstack:setup-pstack</code> 和 <code>/pstack:poteto-mode</code>；</li>
+<li><strong>自动更新</strong>：第三方市场默认不自动更新，可以在 <code>/plugin</code> → <code>marketplaces</code> 里找到 <code>cursor-plugins</code> 开启 <code>enable auto-update</code>，或者随时手动运行 <code>claude plugin update pstack@cursor-plugins</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>如果你用 Codex / Antigravity / OpenCode 等其他 Agent</strong>：
+社区维护者 Michael Ramos 同步了一个独立镜像仓库 <a href="https://github.com/backnotprop/pstack"><code>backnotprop/pstack</code></a>，直接通过通用 CLI 安装（运行后会让你勾选需要的技能）：</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#59873A;--shiki-dark:#80A665">npx</span><span style="color:#B56959;--shiki-dark:#C98A7D"> skills</span><span style="color:#B56959;--shiki-dark:#C98A7D"> add</span><span style="color:#B56959;--shiki-dark:#C98A7D"> backnotprop/pstack</span></span></code></pre>
+<p>如果是在 Antigravity 里，也可以直接作为插件安装（调用时同样带 <code>/pstack:&#x3C;技能名></code> 前缀）：</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#59873A;--shiki-dark:#80A665">agy</span><span style="color:#B56959;--shiki-dark:#C98A7D"> plugin</span><span style="color:#B56959;--shiki-dark:#C98A7D"> install</span><span style="color:#B56959;--shiki-dark:#C98A7D"> https://github.com/backnotprop/pstack</span></span></code></pre>
+</li>
+</ul>
+<hr>
+<h3 id="2-必做初始化运行-setup-pstack">2. 必做初始化：运行 <code>/setup-pstack</code></h3>
+<p>装完别急着直接干活，先跑一遍初始化向导（Claude Code 输 <code>/pstack:setup-pstack</code>）：</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/setup-pstack</span></span></code></pre>
+<p>它会检测你当前可用的模型，并问你几个具体问题：</p>
+<ol>
+<li><strong>选推理预算（Budget）</strong>：提供 <code>large</code>（默认强推理）、<code>medium</code>、<code>small</code> 三档。
+<ul>
+<li><strong>新手建议先选 <code>medium</code> 或 <code>small</code></strong>，先把流程跑顺，或者把代码/评审拆到合适模型，避免一开始把高阶模型额度烧太快；配置结果会写进全局规则（Cursor 为 <code>~/.cursor/rules/pstack-models.mdc</code>，Claude Code 为 <code>~/.claude/rules/pstack-models.md</code>）。</li>
+<li>如果你平时习惯开启 Auto 路由，把角色设为 <code>inherit-parent</code> 或 <code>auto</code>，<code>pstack</code> 就会沿用你当前主对话的模型。</li>
+</ul>
+</li>
+<li><strong>是否生成项目验证技能（<code>/create-verification-skill</code>）</strong>：
+<ul>
+<li>结束前向导会检查你的项目里有没有现成的自检工具。如果没有，它会问你要不要现在生成一套 <code>.cursor/skills/verify-&#x3C;app>/</code>。</li>
+<li><strong>新手这里强烈建议选 Yes</strong>。它会帮你生成运行/检查项目的脚本和一份功能地图，后面修 Bug 或加功能时 AI 才能做到“自己验证自己”。</li>
+</ul>
+</li>
+<li><strong>是否生成形式化验证（<code>/create-formal-verification-skill</code>）</strong>：
+<ul>
+<li>用来验证极难测试的并发竞争、重试队列、状态机属性（默认会用到 TLA+ 等方法）。</li>
+<li><strong>普通业务或个人项目先选 No</strong>，等真正碰到“出错代价极高、单测覆盖不到”的状态机再补即可。</li>
+</ul>
+</li>
+</ol>
+<p>最后<strong>新开一个聊天窗口</strong>，新的模型规则就正式生效了。</p>
+<hr>
+<h2 id="三新手只需要先记住1-个总入口poteto-mode">三、新手只需要先记住「1 个总入口」：<code>/poteto-mode</code></h2>
+<p>很多新手装完插件后最大的困惑是：“几十个 <code>/xxx</code> 命令，我每次到底该打哪一个？”</p>
+<p>日常 90% 的情况，你只需要用 <code>/poteto-mode</code>。其余技能和原则大多会在后台由它按需自动调用，不用自己一条条去记。</p>
+<p><img alt="/poteto-mode 是如何帮你调度整个工程流程的？" loading="lazy" decoding="async" width="960" height="540" src="/_astro/02-poteto-mode-routing.Dt7qkNO-_46x1E.svg"></p>
+<h3 id="1-poteto-mode-在后台替你做了什么">1. <code>/poteto-mode</code> 在后台替你做了什么？</h3>
+<p>当你在任务开头加上 <code>/poteto-mode</code>，它会按下面这套工程顺序运转：</p>
+<ol>
+<li><strong>自动挑剧本</strong>：从内置的 <strong>22 个 Playbook</strong>（比如 <code>bug-fix</code> 修缺陷、<code>feature</code> 做新功能、<code>prototype</code> 做原型比选、<code>perf-issue</code> 查性能、<code>investigation</code> 只读调研）里匹配最合适的一个，并把它的步骤原样放进待办清单，防止漏步。</li>
+<li><strong>隔离上下文（<code>poteto-agent</code>）</strong>：主对话窗口只保留“任务进度”和“最终结论”，把读大文件、翻日志、改代码这些脏活派给独立的 <code>poteto-agent</code> 子代理，保证主线程清爽不降智。</li>
+<li><strong>强制几条防偷懒规则</strong>：
+<ul>
+<li>遇到有歧义但跑个小测试就能定下来的问题，<strong>先跑原型验证，不准反问甩锅给人</strong>；</li>
+<li>写代码前先说清楚<strong>核心数据结构</strong>，跨模块边界必过 <code>/architect</code>；</li>
+<li>交差前先清掉冗余代码和多余注释；</li>
+<li>回复里必须附带<strong>真实运行结果或截图证据</strong>，并且点名这次<strong>真正读过并影响了决策的原则</strong>（防止模型嘴上套话）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-用-poteto-mode-时提示词怎么写才对">2. 用 <code>/poteto-mode</code> 时，提示词怎么写才对？</h3>
+<p>用上 <code>pstack</code> 之后，<strong>千万不要再在提示词里手写执行步骤</strong>，也不要提前替 AI 猜死 Bug 原因。你只需要把三件事写清楚：<strong>目标 + 已知线索 + 可判定的验收标准与证据</strong>。</p>
+<p>看一组官方文档和实战拆解里的正反对比：</p>
+<ul>
+<li>
+<p>❌ <strong>不建议的写法（手写步骤 + 预设原因 + 模糊验收）</strong>：</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>请先用 /architect 设计一下 CSV 导出模块，我觉得可能是内存溢出或者分页游标没重置。</span></span>
+<span class="line"><span>然后你去改代码，改完用 /interrogate 审查一下，再写几个单元测试跑通告诉我结果。</span></span></code></pre>
+<p><em>问题在哪</em>：你手写的步骤会打乱 Playbook 原本的检查顺序；提前猜“可能是内存溢出”容易把 AI 的排查方向锁死；“写几个单测”也往往证明不了导出功能真的修好了。</p>
+</li>
+<li>
+<p>✅ <strong>推荐的写法（给目标 + 线索 + 验收线 + 证据要求）</strong>：</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/poteto-mode 昨天的发布后，CSV 导出会丢掉最后一行。已知失败任务 id 是 4812。</span></span>
+<span class="line"><span>先复现，再修复。完成标准是 60k 行的测试夹具能导出全部行。</span></span>
+<span class="line"><span>把修复前后的导出行数打印给我看。</span></span></code></pre>
+<p><em>好在哪里</em>：不到 70 个字，但目标清楚、线索明确，而且“修没修好”有客观数据能直接判定。</p>
+</li>
+</ul>
+<hr>
+<h2 id="四最值得小白先用起来的常用技能按场景挑">四、最值得小白先用起来的常用技能（按场景挑）</h2>
+<p>虽然 <code>/poteto-mode</code> 会自动调用大部分技能，但有些场景下<strong>直接点名某个技能</strong>特别顺手。下面这张图整理了新手最容易用上的四类场景：</p>
+<p><img alt="新手速查：不同场景直接挑哪个技能？" loading="lazy" decoding="async" width="960" height="540" src="/_astro/03-pstack-beginner-cheatsheet.CL07VA3c_46x1E.svg"></p>
+<p>下面挑出几个新手立刻能抄来用的模板：</p>
+<h3 id="场景-1不知道用什么或需求自己也说不清">场景 1：不知道用什么、或需求自己也说不清</h3>
+<ul>
+<li><strong><code>/poteto-help</code>（不知道用哪个时直接问它）</strong>：拿不准用哪个技能时直接问它，它会先搞清你要干嘛，然后直接帮你拼好一条能复制发送的提示词：
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/poteto-help 我想重构这个老模块又怕改挂现有功能，该用哪个技能？</span></span></code></pre>
+</li>
+<li><strong><code>/reframe</code> &#x26; <code>/sharpen</code></strong>：心里隐约知道想要什么体验，但词不达意时用 <code>/reframe</code> 补专业术语；写了一句粗糙的需求想先润色清晰再发，就先跑 <code>/sharpen</code>。</li>
+<li><strong><code>/in-your-own-words</code></strong>：改复杂逻辑前，让 AI 先别写代码，用大白话把问题复述给你听，确认没理解偏再开工：
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/poteto-mode 先读一下这个 issue 描述，用你自己的话和简单大白话复述问题本质。先不要改任何代码。</span></span></code></pre>
+</li>
+</ul>
+<h3 id="场景-2刚接手陌生代码库或者接续昨天的进度">场景 2：刚接手陌生代码库，或者接续昨天的进度</h3>
+<ul>
+<li><strong><code>/how</code> &#x26; <code>/why</code> &#x26; <code>/teach</code></strong>：<code>/how</code> 负责顺着代码讲清“现在是怎么跑的”，<code>/why</code> 会去翻 Git 提交和 PR 讨论查明“当年为什么这么写”；如果想一次听懂整个改动，直接用 <code>/teach</code>（底层会组合调用 <code>how</code> + <code>why</code> 并画图讲解）：
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/how 我们是怎么取消正在运行的任务的？每次查找是否存在 N+1 查询？</span></span></code></pre>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/teach 为什么你选择用这种实现方式而不是另一种？做了哪些权衡？</span></span></code></pre>
+</li>
+<li><strong><code>/recall</code></strong>：新开对话时，直接把历史对话里的上下文拉回来，不用每次重复交代背景：
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/recall 我昨天关于虚拟列表性能优化的排查进度，然后顺便看看这个新报错</span></span></code></pre>
+</li>
+</ul>
+<h3 id="场景-3拿不准设计方案或上线前严格把关">场景 3：拿不准设计方案、或上线前严格把关</h3>
+<ul>
+<li><strong>原型对比（Prototype）</strong>：与其和 AI 在长篇文档里空对空争论方案，不如直接让它做两个可切换的小原型对比着看：
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/poteto-mode 为设置页布局做两三个原型方案，加个切换开关并截图发我挑选。</span></span></code></pre>
+</li>
+<li><strong><code>/architect</code> &#x26; <code>/arena</code></strong>：要动跨模块接口前用 <code>/architect</code> 先把调用方式和类型定稳；重要技术选型拿不准，用 <code>/arena</code> 让多个方案同台竞优、取长补短。</li>
+<li><strong><code>/blast-radius</code> &#x26; <code>/interrogate</code></strong>：小改动怕波及未知模块，用 <code>/blast-radius</code> 查影响面；合并前用 <code>/interrogate</code> 让它带着挑刺心态审查整个分支（加上“只报真实 Bug 或回退，别纠结格式细节”，信噪比极高）：
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/interrogate 带着怀疑的态度审查整个分支，先不要改代码。只挑真实 Bug 或行为回退，不要挑无关痛痒的格式问题。</span></span></code></pre>
+</li>
+</ul>
+<h3 id="场景-4收尾清理与防重犯">场景 4：收尾清理与防重犯</h3>
+<ul>
+<li><strong><code>/no-comments</code> &#x26; <code>/unslop</code></strong>：AI 很喜欢在代码里留“解释自己在干嘛”的废话注释，而且后续其他 AI 还会把那些临时绕过注释当成模板照抄；<code>/no-comments</code> 会帮你清理废注释，<code>/unslop</code> 则能洗掉文档和界面里的“AI 套话味”。</li>
+<li><strong><code>/correct</code>（防重犯工具）</strong>：如果发现 AI 老在同一个地方犯错（比如总忘了注册新配置项），不要只在文档里加文字提醒，直接跑 <code>/correct</code>，让它从架构、类型、Lint 或测试层面永久堵死这类失误：
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:#ffffff;--shiki-dark-bg:#121212;color:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/correct Agent 总是新增配置项却忘了在 schema 里注册</span></span></code></pre>
+</li>
+<li><strong><code>/bro</code></strong>：AI 吐了一大堆满是术语的长回复看晕了？输一个 <code>/bro</code>，它会立刻用人话把上一条消息的核心重讲一遍。</li>
+</ul>
+<hr>
+<h2 id="五新手一定要知道的-4-个实际边界与避坑">五、新手一定要知道的 4 个实际边界与避坑</h2>
+<p>从开源文档与多宿主实测来看，用好 <code>pstack</code> 还要先搞清楚它的几个现实边界，避免踩坑：</p>
+<ol>
+<li><strong>简单小任务别硬套 <code>/poteto-mode</code>（会多花钱和时间）</strong>
+<ul>
+<li>社区有开发者用 <code>claude-sonnet-5-5</code> 做过小样本实测：简单的常规任务加上 <code>/poteto-mode</code> 后花费约是不加时的 <strong>1.4 倍</strong>；而且主流程文件加子代理的固定上下文开销会随子代理数量线性增加。</li>
+<li><strong>判断标准</strong>：改个文案、调个样式、写个小脚本，直接普通对话搞定更快；真正遇到难复现的 Bug、跨文件重构、需要严谨验收的复杂功能，再用 <code>/poteto-mode</code>。</li>
+</ul>
+</li>
+<li><strong>注意非 Cursor 宿主的差异</strong>
+<ul>
+<li><strong><code>/arena</code>、<code>/architect</code>、<code>/interrogate</code> 的多模型评审</strong>：<code>pstack</code> 默认配置了一组跨模型评审席位（官方默认面板为 <code>fable 5.2 / opus 5.5 / gemini 4 neon</code>）。如果你在单一模型宿主（如默认 Claude Code）里没有额外接外部模型，不同评审席位会回退为同一家族模型“自己审自己”，信号强度会打折扣。</li>
+<li><strong>本地并行上限</strong>：官方博客里宣传“同时开几十个代理”依赖 Cursor 的云端代理（Cloud Agents，每个代理一台云端环境）；如果在本地 Claude Code 运行，会回退成本地 <code>git worktree</code>，受磁盘和内存限制，本地别一次开太多并行（通常同时几个到十个左右就到顶了），也最好在开头加一句“先不要开大规模 swarm”。</li>
+<li><strong>Cursor 专属能力会跳过</strong>：如内置的 <code>benny</code>（Slack 自动分诊机器人）等强绑定 Cursor Automations 的能力，在 Claude Code 等环境里会自动跳过。</li>
+</ul>
+</li>
+<li><strong>版本迭代极快，团队使用要注意锁版本</strong>
+<ul>
+<li>作者更新节奏非常快（短短两三周就能连发二十来个补丁版本）。个人尝鲜随时更新很爽；如果打算写进团队流程，建议固定版本号，升级前拿一两个典型任务试跑一遍。</li>
+</ul>
+</li>
+<li><strong>“月交付 2,000 个 PR”不能直接当成装插件的预期收益</strong>
+<ul>
+<li>作者的高产出背后依赖完整的代码库工程化底座、专有验证 CLI、云端代理并发以及 Slack/Sentry 自动触发的外循环。把 <code>pstack</code> 当作<strong>规范工程流程的脚手架</strong>，先从小任务把“查清—修改—验证”跑通，比一上来追求高并发更实际。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="六一张-10-分钟上手行动清单">六、一张 10 分钟上手行动清单</h2>
+<p>如果你想今天就在自己的项目里试一试，按下面 4 步走最稳：</p>
+<ol>
+<li><strong>安装</strong>：Cursor 输入 <code>/add-plugin pstack</code>；Claude Code 运行 <code>/plugin marketplace add cursor/plugins</code> + <code>/plugin install pstack@cursor-plugins</code>；Codex 等工具运行 <code>npx skills add backnotprop/pstack</code>。</li>
+<li><strong>初始化</strong>：跑一遍 <code>/setup-pstack</code>（Claude Code 用 <code>/pstack:setup-pstack</code>），预算先选 <code>medium</code> 或合适模型，遇到提示<strong>生成项目验证技能时选 Yes</strong>，然后新开一个对话窗口。</li>
+<li><strong>跑通第一单</strong>：找一个你手头真实要修的小 Bug 或要加的小功能，写一句带<strong>清晰验收标准</strong>的 <code>/poteto-mode ...</code>（不要手写实现步骤），观察它是如何拆待办、跑原型和拿证据验货的。</li>
+<li><strong>遇到卡点查这张表</strong>：
+<ul>
+<li>说不清需求 → <code>/reframe</code> 或 <code>/sharpen</code></li>
+<li>看不懂老代码 → <code>/how</code> / <code>/why</code> / <code>/teach</code></li>
+<li>改前想比选 → <code>/architect</code> 或让它做原型截图对比</li>
+<li>改完想严格检查 → <code>/no-comments</code> + <code>/interrogate</code></li>
+<li>发现 AI 老犯同一个错 → <code>/correct</code> 把规矩写进 Lint 或测试里</li>
+</ul>
+</li>
+</ol></div><footer class="article-footer prose slide-enter-content"><p class="terminal-line"><span class="terminal-prompt">&gt;</span><a href="/posts/">cd ..</a></p></footer></article></div><footer class="site-footer" data-pagefind-ignore><div class="page-shell"><p class="footer-copy"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>2021-PRESENT © Vint</p></div></footer></main><div class="image-lightbox" data-image-lightbox hidden aria-hidden="true"><div class="image-lightbox-backdrop" data-image-lightbox-close></div><div class="image-lightbox-panel" data-image-lightbox-panel><img class="image-lightbox-media" data-image-lightbox-media alt=""><div class="image-lightbox-caption" data-image-lightbox-caption hidden></div></div></div><script>
+  const lightbox = document.querySelector("[data-image-lightbox]");
+  const lightboxMedia = document.querySelector("[data-image-lightbox-media]");
+  const lightboxCaption = document.querySelector("[data-image-lightbox-caption]");
+  const zoomRoot = document.documentElement;
+  const zoomableSelector = ".prose img, img[data-lightbox-image]";
+
+  const isZoomableImage = (node) =>
+    node instanceof HTMLImageElement &&
+    !node.closest("[data-image-lightbox]") &&
+    (node.hasAttribute("data-lightbox-image") || (node.closest(".prose") && !node.closest("a[href]")));
+
+  const resolveZoomableImage = (target) => {
+    if (isZoomableImage(target)) {
+      return target;
+    }
+
+    if (!(target instanceof Element)) {
+      return null;
+    }
+
+    const triggerImage = target.closest("[data-lightbox-trigger]")?.querySelector("img");
+    return isZoomableImage(triggerImage) ? triggerImage : null;
+  };
+
+  const getCaption = (image) => {
+    const customCaption = image.dataset.lightboxCaption?.trim();
+    if (customCaption) return customCaption;
+
+    const figureCaption = image.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
+    return figureCaption || image.getAttribute("alt") || image.getAttribute("title") || "";
+  };
+
+  const syncZoomableImages = () => {
+    document.querySelectorAll(zoomableSelector).forEach((image) => {
+      if (!(image instanceof HTMLImageElement)) return;
+
+      const zoomable = isZoomableImage(image);
+      const trigger = image.closest("[data-lightbox-trigger]");
+
+      image.classList.toggle("zoomable-media", zoomable);
+      trigger?.classList.toggle("zoomable-media", zoomable);
+
+      if (zoomable && !trigger) {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", getCaption(image) || "Open image preview");
+      } else {
+        image.removeAttribute("tabindex");
+        image.removeAttribute("role");
+        image.removeAttribute("aria-label");
+      }
+    });
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || !lightboxMedia || !lightboxCaption) return;
+
+    lightbox.hidden = true;
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxMedia.removeAttribute("src");
+    lightboxMedia.alt = "";
+    lightboxCaption.textContent = "";
+    lightboxCaption.hidden = true;
+    zoomRoot.classList.remove("is-image-zoomed");
+  };
+
+  const openLightbox = (image) => {
+    if (!lightbox || !lightboxMedia || !lightboxCaption) return;
+
+    const source = image.dataset.lightboxSrc || image.currentSrc || image.src;
+    const caption = getCaption(image);
+
+    if (!source) return;
+
+    lightboxMedia.src = source;
+    lightboxMedia.alt = image.alt || "";
+    lightboxCaption.textContent = caption;
+    lightboxCaption.hidden = !caption;
+    lightbox.hidden = false;
+    lightbox.setAttribute("aria-hidden", "false");
+    zoomRoot.classList.add("is-image-zoomed");
+  };
+
+  syncZoomableImages();
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+
+    if (target instanceof Element && target.closest("[data-image-lightbox-close]")) {
+      closeLightbox();
+      return;
+    }
+
+    if (
+      !lightbox?.hidden &&
+      target instanceof Element &&
+      !target.closest("[data-image-lightbox-media]") &&
+      !target.closest("[data-image-lightbox-caption]")
+    ) {
+      closeLightbox();
+      return;
+    }
+
+    const image = resolveZoomableImage(target);
+    if (!image) {
+      return;
+    }
+
+    if (target instanceof Element && target.closest("a[href]")?.contains(image)) {
+      return;
+    }
+
+    event.preventDefault();
+    openLightbox(image);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeLightbox();
+      return;
+    }
+
+    if (event.key !== "Enter" && event.key !== " ") {
+      return;
+    }
+
+    const image = resolveZoomableImage(event.target);
+    if (!image) {
+      return;
+    }
+
+    event.preventDefault();
+    openLightbox(image);
+  });
+</script><div class="search-shell" data-search-shell hidden><div class="search-backdrop" data-search-close></div><section class="search-panel" aria-label="Search" role="dialog" aria-modal="true"><div class="search-panel-head"><p class="search-panel-title">Search the archive</p><button class="search-close" type="button" data-search-close aria-label="Close search">×</button></div><div class="search-status" data-search-status>Loading the search index...</div><div id="search" class="pagefind-host"></div></section></div><script>
+  const resolveSearchNodes = () => ({
+    shell: document.querySelector("[data-search-shell]"),
+    statusNode: document.querySelector("[data-search-status]"),
+    host: document.querySelector("#search")
+  });
+
+  const loadScript = (src) =>
+    new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) {
+        resolve(existing);
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => resolve(script);
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+
+  const loadStyle = (href) => {
+    if (document.querySelector(`link[href="${href}"]`)) {
+      return;
+    }
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  };
+
+  const loadAssets = async () => {
+    if (!window.__searchAssetsPromise) {
+      window.__searchAssetsPromise = (async () => {
+        loadStyle("/pagefind/pagefind-ui.css");
+        await loadScript("/pagefind/pagefind-ui.js");
+
+        if (!window.PagefindUI) {
+          throw new Error("PagefindUI unavailable");
+        }
+      })();
+    }
+
+    return window.__searchAssetsPromise;
+  };
+
+  const initSearch = async () => {
+    const { host, statusNode } = resolveSearchNodes();
+
+    if (!host || !statusNode || host.dataset.searchInitialized === "true") {
+      return;
+    }
+
+    try {
+      await loadAssets();
+
+      new window.PagefindUI({
+        element: "#search",
+        showImages: false,
+        showSubResults: true,
+        excerptLength: 16,
+        resetStyles: false
+      });
+      statusNode.textContent = "Search across titles, tags, summaries, and article content.";
+      host.dataset.searchInitialized = "true";
+    } catch (error) {
+      statusNode.textContent =
+        "Search assets failed to load. Run npm run build to refresh the Pagefind bundle.";
+    }
+  };
+
+  const show = async () => {
+    const { shell } = resolveSearchNodes();
+    if (!shell) return;
+
+    shell.hidden = false;
+    document.documentElement.classList.add("is-search-open");
+    await initSearch();
+  };
+
+  const hide = () => {
+    const { shell } = resolveSearchNodes();
+    if (!shell) return;
+
+    shell.hidden = true;
+    document.documentElement.classList.remove("is-search-open");
+  };
+
+  const initializeSearchDialog = () => {
+    const { shell } = resolveSearchNodes();
+
+    if (shell?.hidden !== false) {
+      document.documentElement.classList.remove("is-search-open");
+    }
+  };
+
+  initializeSearchDialog();
+
+  if (window.__searchDialogListenersBound !== true) {
+    window.__searchDialogListenersBound = true;
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      if (target.closest("[data-search-close]")) {
+        hide();
+        return;
+      }
+
+      if (target.closest("[data-search-open]")) {
+        void show();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        hide();
+      }
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        void show();
+      }
+    });
+
+    document.addEventListener("astro:page-load", initializeSearchDialog);
+  }
+</script></body></html>

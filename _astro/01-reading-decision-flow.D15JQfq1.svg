@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 750" width="820" height="750">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #0F172A; }
+      .pill-text { font-size: 16px; font-weight: 600; fill: #FFFFFF; }
+      .box-text { font-size: 15px; font-weight: 500; fill: #0F172A; }
+      .label-yes { font-size: 13px; font-weight: 700; fill: #2563EB; }
+      .label-no { font-size: 13px; font-weight: 700; fill: #EC4899; }
+      .node-title { font-size: 15px; font-weight: 600; fill: #0F172A; }
+      .node-sub { font-size: 13px; font-weight: 500; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EC4899"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Clean background -->
+  <rect width="820" height="750" fill="#FAFCFD" rx="12"/>
+
+  <!-- Title -->
+  <text x="410" y="52" text-anchor="middle" class="t title">AI 时代阅读决策流程</text>
+
+  <!-- Top Pill: 一本书 / 一份资料 -->
+  <rect x="275" y="84" width="210" height="44" rx="22" fill="#2563EB"/>
+  <text x="380" y="112" text-anchor="middle" class="t pill-text">一本书 / 一份资料</text>
+
+  <!-- Arrow down -->
+  <line x1="380" y1="128" x2="380" y2="164" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 1: 只要资讯或消遣？ -->
+  <rect x="275" y="168" width="210" height="44" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="380" y="196" text-anchor="middle" class="t box-text">只要资讯或消遣？</text>
+
+  <!-- Right branch (YES): 直接问 AI 总结 / 随手翻 -->
+  <line x1="485" y1="190" x2="575" y2="190" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-pink)"/>
+  <text x="530" y="180" text-anchor="middle" class="t label-no">YES</text>
+
+  <!-- Cloud icon -->
+  <g transform="translate(595, 148)">
+    <path d="M24 44 h48 a14 14 0 0 0 2 -27.8 a18 18 0 0 0 -34 -5 a13 13 0 0 0 -20 11 a11 11 0 0 0 4 21.8 z"
+          fill="#DBEAFE" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="48" y="68" text-anchor="middle" class="t node-sub">直接问 AI 总结 / 随手翻</text>
+  </g>
+
+  <!-- Down branch (NO) -->
+  <line x1="380" y1="212" x2="380" y2="262" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-blue)"/>
+  <text x="400" y="242" class="t label-yes">NO</text>
+
+  <!-- Box 2: 检视阅读 -->
+  <rect x="235" y="266" width="290" height="46" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="380" y="295" text-anchor="middle" class="t box-text">检视阅读（序言 · 目录 · AI 导览）</text>
+
+  <!-- Arrow down -->
+  <line x1="380" y1="312" x2="380" y2="352" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 3: 值得深读吗？ -->
+  <rect x="290" y="356" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="380" y="384" text-anchor="middle" class="t box-text">值得深读吗？</text>
+
+  <!-- Right branch (NO) split to Trash & Folder -->
+  <path d="M 470 378 L 545 378 L 545 338 L 598 338" fill="none" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-pink)"/>
+  <path d="M 545 378 L 545 426 L 598 426" fill="none" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-pink)"/>
+  <text x="508" y="368" text-anchor="middle" class="t label-no">NO</text>
+
+  <!-- Trash icon + label -->
+  <g transform="translate(612, 312)">
+    <rect x="10" y="10" width="28" height="32" rx="3" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="6" y1="10" x2="42" y2="10" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M18 10 v-4 h12 v4" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="19" y1="18" x2="19" y2="34" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="24" y1="18" x2="24" y2="34" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="29" y1="18" x2="29" y2="34" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="60" y="31" class="t node-sub">果断放弃</text>
+  </g>
+
+  <!-- Reference folder icon + label -->
+  <g transform="translate(612, 400)">
+    <path d="M4 12 a3 3 0 0 1 3 -3 h13 l4 5 h19 a3 3 0 0 1 3 3 v22 a3 3 0 0 1 -3 3 h-36 a3 3 0 0 1 -3 -3 z"
+          fill="#A7F3D0" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="60" y="31" class="t node-sub">存为参考资料</text>
+  </g>
+
+  <!-- Down branch (YES) -->
+  <line x1="380" y1="400" x2="380" y2="452" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-blue)"/>
+  <text x="402" y="432" class="t label-yes">YES</text>
+
+  <!-- Pill 2: 判断书的类型与需求 -->
+  <rect x="265" y="456" width="230" height="44" rx="22" fill="#2563EB"/>
+  <text x="380" y="484" text-anchor="middle" class="t pill-text">判断书的类型与需求</text>
+
+  <!-- 3 Bottom Branches -->
+  <path d="M 310 500 L 165 552" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-green)"/>
+  <line x1="380" y1="500" x2="380" y2="552" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-blue)"/>
+  <path d="M 450 500 L 595 552" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-green)"/>
+
+  <!-- Destination 1: 叙事 / 传记 -->
+  <g transform="translate(95, 562)">
+    <!-- Book icon -->
+    <g transform="translate(46, 0)">
+      <rect x="4" y="2" width="38" height="48" rx="4" fill="#DDD6FE" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="13" y1="2" x2="13" y2="50" stroke="#1E293B" stroke-width="1.4"/>
+      <rect x="20" y="12" width="16" height="8" rx="1.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"/>
+    </g>
+    <text x="70" y="76" text-anchor="middle" class="t node-title">叙事 / 传记</text>
+    <line x1="70" y1="88" x2="70" y2="112" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-dark)"/>
+    <text x="70" y="134" text-anchor="middle" class="t node-sub">一口气读完</text>
+  </g>
+
+  <!-- Destination 2: 论说类（单本精读） -->
+  <g transform="translate(295, 562)">
+    <!-- Stacked cards icon -->
+    <g transform="translate(56, 0)">
+      <rect x="12" y="10" width="42" height="32" rx="3" fill="#A7F3D0" stroke="#1E293B" stroke-width="1.4"/>
+      <rect x="6" y="5" width="42" height="32" rx="3" fill="#D1FAE5" stroke="#1E293B" stroke-width="1.4"/>
+      <rect x="0" y="0" width="42" height="32" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="8" y1="11" x2="34" y2="11" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="8" y1="18" x2="28" y2="18" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="8" y1="25" x2="22" y2="25" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <text x="85" y="76" text-anchor="middle" class="t node-title">论说类（单本精读）</text>
+    <line x1="85" y1="88" x2="85" y2="112" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-dark)"/>
+    <text x="85" y="134" text-anchor="middle" class="t label-yes">进入：分析阅读 3 步</text>
+  </g>
+
+  <!-- Destination 3: 带具体难题（跨书） -->
+  <g transform="translate(510, 562)">
+    <!-- Network / folder icon -->
+    <g transform="translate(56, 0)">
+      <path d="M2 10 a3 3 0 0 1 3 -3 h13 l4 4 h18 a3 3 0 0 1 3 3 v20 a3 3 0 0 1 -3 3 h-35 a3 3 0 0 1 -3 -3 z"
+            fill="#BAE6FD" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="44" cy="30" r="5" fill="#A7F3D0" stroke="#1E293B" stroke-width="1.4"/>
+      <circle cx="56" cy="22" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+      <circle cx="56" cy="38" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+      <line x1="48" y1="27" x2="53" y2="24" stroke="#1E293B" stroke-width="1.3"/>
+      <line x1="48" y1="33" x2="53" y2="36" stroke="#1E293B" stroke-width="1.3"/>
+    </g>
+    <text x="85" y="76" text-anchor="middle" class="t node-title">带具体难题（跨书）</text>
+    <line x1="85" y1="88" x2="85" y2="112" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-dark)"/>
+    <text x="85" y="134" text-anchor="middle" class="t node-sub">进入：主题阅读</text>
+  </g>
+</svg>
