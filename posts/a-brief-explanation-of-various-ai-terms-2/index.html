@@ -85,7 +85,7 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <p>与此同时，Claude Code、Codex 这类能直接读写本地文件夹的桌面级 Agent 普及开来，AI 开始真正进入日常办公和开发流程。</p>
 <p><img alt="Claude Code 桌面界面：直接进入项目文件夹读取文件并执行任务" loading="lazy" decoding="async" width="1482" height="728" src="/_astro/real-claude-code.7IkAXdMH_1pqrlj.webp"></p>
 <p>这一年里也跟着冒出一批新名词：<code>CLI</code>、<code>Agent Skill</code>、<code>Computer Use</code>、<code>AGENTS.md</code>、<code>SubAgent</code>、<code>Harness Engineering</code>、<code>Eval</code> 等。这篇文章承接上一篇的框架，按 OpenClaw、桌面级 Agent、Harness 到 Personal Agent 的顺序，讲清这些概念各自在解决什么问题。</p>
-<p><img alt="今年 AI 应用的演进主线" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/01-ai-timeline-v2.DgqnJ_6c_v1qvt.webp"></p>
+<p><img alt="今年 AI 应用的演进主线" loading="lazy" decoding="async" width="960" height="380" src="/_astro/01-ai-timeline-v2.CEH3Ml14_Z20qXnw.svg"></p>
 <p>为了方便理解，后面的例子都放在同一个场景里：让本地 AI 助手帮你打理一个工作文件夹，比如批量处理照片、整理会议纪要、维护一个个人网站。</p>
 <h2 id="扩展工具与执行方式">扩展工具与执行方式</h2>
 <p>上一篇介绍过让大模型调用外部工具的两种方式：模型端适配的 Function-Calling，和工具端适配的 MCP。</p>
@@ -99,7 +99,7 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <h3 id="cli命令行">CLI（命令行）</h3>
 <p>平时操作电脑大多靠鼠标点界面，操作系统里其实还有另一套靠输入文字发指令的方式，叫 <strong>CLI（Command Line Interface，命令行）</strong>。</p>
 <p>在本地 Agent 里，越来越多开发者开始减少接入复杂的 MCP，改让模型直接调 CLI，主要是为了省上下文，也跑得更快。</p>
-<p><img alt="CLI 命令行：一行指令本地串联跑完三步" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/07-cli-terminal.qsy1yBhv_1mqLG1.webp"></p>
+<p><img alt="CLI 命令行：一行指令本地串联跑完三步" loading="lazy" decoding="async" width="960" height="470" src="/_astro/07-cli-terminal.xQ2iIiDy_22Qap5.svg"></p>
 <p>拿“找出文件夹里所有横版照片，加上水印，再打包”来举例：</p>
 <ul>
 <li>用传统工具逐个调用，代理程序得先把一堆工具说明塞进上下文，之后再一步步来回交互：筛选照片 → 返回结果 → 加水印 → 返回结果 → 打包；</li>
@@ -110,7 +110,7 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <p>CLI 和 MCP 解决的是“怎么操作软件”，但平时干活还有另一个麻烦：一套固定的做事步骤，每次新开对话都得重新粘贴一遍要求。</p>
 <p>比如每次整理会议纪要，都要按“参会人、结论、待办”输出，聊到费用还要核对报销标准。通常一类流程只要重复做过三次以上，就可以整理成一个 <strong>Agent Skill（技能包）</strong>。</p>
 <p>Agent Skill 就是放在指定文件夹里的操作手册，通过按需加载来省上下文：</p>
-<p><img alt="Agent Skill 按需翻阅机制" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/02-agent-skill-layers.B8ok5BR5_Z2gOeS.webp"></p>
+<p><img alt="Agent Skill 按需翻阅机制" loading="lazy" decoding="async" width="960" height="432" src="/_astro/02-agent-skill-layers.0mdR_6hq_ZX10a0.svg"></p>
 <ol>
 <li><strong>目录层</strong>：平时模型只能看到每个 Skill 的名称和一句话简介，装得再多也占不了多少上下文。</li>
 <li><strong>正文层</strong>：当你提出“整理今天的会议录音”时，模型扫一眼目录发现命中了对应技能，才去读取手册里的具体步骤。</li>
@@ -124,10 +124,10 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <h3 id="computer-use电脑操控">Computer Use（电脑操控）</h3>
 <p>如果面对的是一个没开放接口、也没法用命令行操作的旧软件或网页后台，就要靠 <strong>Computer Use（电脑操控）</strong>。</p>
 <p>代理程序把当前屏幕截成图发给能看图的模型，模型在图里找到输入框和按钮的位置并返回操作指令，代理程序再模拟鼠标点击和键盘输入，完成后重新截图确认，一步步循环直到办完。它比命令行慢，但适用面最广——只要人能在屏幕上点完的活，它理论上都能接手。</p>
-<p><img alt="Computer Use：截图看屏、定位按钮与模拟键鼠循环" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/08-computer-use-loop.B8rnbelv_1SIlLa.webp"></p>
+<p><img alt="Computer Use：截图看屏、定位按钮与模拟键鼠循环" loading="lazy" decoding="async" width="960" height="486" src="/_astro/08-computer-use-loop.BPZVfGsd_1HkNrr.svg"></p>
 <h3 id="四种执行方式对比">四种执行方式对比</h3>
 <p>这四种方式放在一张图里对照如下：</p>
-<p><img alt="四种动手方式四象限对比" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/03-tools-quadrant.B_UDPInA_2lhl13.webp"></p>
+<p><img alt="四种动手方式四象限对比" loading="lazy" decoding="async" width="960" height="500" src="/_astro/03-tools-quadrant.Max8RWn5_Z1OzHGx.svg"></p>
 <h2 id="解决记忆与上下文的问题">解决记忆与上下文的问题</h2>
 <p>在同一个工作文件夹里长期用 Agent，很快会遇到两件事：每次新开对话都要重新交代项目规矩；任务一长，主对话的上下文窗口很快被塞满。</p>
 <h3 id="agentsmd项目说明文件">AGENTS.md（项目说明文件）</h3>
@@ -143,7 +143,7 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <h3 id="subagent子智能体">SubAgent（子智能体）</h3>
 <p>前面讲的 Skill 是在当前主对话窗口里直接跑的。如果让主对话去排查文件夹里 50 份文档的错误，模型每读一份，内容都会留在主对话里，很快把上下文占满，影响后面任务的回答质量。</p>
 <p><strong>SubAgent（子智能体）</strong> 就是用来隔离这类耗时、过程信息又多的子任务的。</p>
-<p><img alt="SubAgent 隔离杂活流程" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/04-subagent-isolation-v2.Db1EA5dP_ZEYqx.webp"></p>
+<p><img alt="SubAgent 隔离杂活流程" loading="lazy" decoding="async" width="960" height="480" src="/_astro/04-subagent-isolation-v2.ZYcIgHQR_Z1jzNP.svg"></p>
 <p>主 Agent 判断“排查 50 份文档”太占上下文时，会新开一个独立临时窗口交给 SubAgent 去跑。SubAgent 在自己的窗口里读完、查完，最后只把整理好的简短结论带回给主 Agent，中间过程不留在主对话里。</p>
 <p>两者的分工也很清楚：需要结合当前聊天背景、过程较轻的活适合用 Skill；相对独立、中间会产生大量过程信息的活更适合派给 SubAgent。</p>
 <h2 id="构建可靠的外围系统">构建可靠的外围系统</h2>
@@ -154,7 +154,7 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <p><strong>Agent = Model（大模型）+ Harness（外围系统）</strong></p>
 </blockquote>
 <p>一个完整的 Agent 去掉大模型本身，剩下的都算 Harness。<mark class="ds-marker" data-marker="" data-seed="5481"><span class="ds-marker-text">模型决定能力上限，Harness Engineering 关心的是怎么搭好外围环境，让模型在长任务里稳定交出结果</span></mark>。</p>
-<p><img alt="Harness 外围控制系统全景" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/05-harness-architecture-v3.B1OyFrIM_2vMeno.webp"></p>
+<p><img alt="Harness 外围控制系统全景" loading="lazy" decoding="async" width="960" height="490" src="/_astro/05-harness-architecture-v3.UlLPcREj_Z25ul2K.svg"></p>
 <p>除了前面提到的 <code>AGENTS.md</code>、Skill 和 SubAgent，一套完整的 Harness 通常还会配三类安全和隔离机制：</p>
 <ul>
 <li><strong>Worktree（独立工作区）</strong>：需要多个 Agent 同时改同一个文件夹时，自动复制出互不干扰的副本目录，各自改完确认后再合并，避免文件互相覆盖。</li>
@@ -164,10 +164,10 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <h3 id="eval独立评测">Eval（独立评测）</h3>
 <p>外围约束搭好了，交付前还有一个常见问题：如果让干活的同一个 Agent 给自己打分，它往往对自己的结果太宽容，容易漏掉排版错误或边界情况。</p>
 <p>所以很多系统会引入独立的 <strong>Eval（评测与验收）</strong>，把执行和验收拆给两个独立角色：先定好验收清单，执行 Agent 完成后，由另一个独立的评估 Agent 对照清单逐项检查；不达标就打回重改，通过后再交付。</p>
-<p><img alt="Eval 独立验收闭环" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/09-eval-loop.L5dR_bKx_fiNhI.webp"></p>
+<p><img alt="Eval 独立验收闭环" loading="lazy" decoding="async" width="960" height="486" src="/_astro/09-eval-loop.UnETLGgE_1HkNrr.svg"></p>
 <h3 id="从工具演进到-personal-agent">从工具演进到 Personal Agent</h3>
 <p>把上下两篇文章合在一起看，这几年 AI 应用的工程演进大致是三个层层包含的阶段：</p>
-<p><img alt="Prompt、Context、Harness 三层同心圆演进" loading="lazy" decoding="async" width="2667" height="1500" src="/_astro/06-three-circles-evolution-v2.B5pB7oGC_Z23NUz9.webp"></p>
+<p><img alt="Prompt、Context、Harness 三层同心圆演进" loading="lazy" decoding="async" width="960" height="460" src="/_astro/06-three-circles-evolution-v2.WIBujN3N_ZXadaV.svg"></p>
 <ul>
 <li><strong>Prompt Engineering（提示词工程）</strong>：管怎么把单次提问写清楚；</li>
 <li><strong>Context Engineering（上下文工程）</strong>：管怎么在多轮对话里把上下文窗口里的信息喂对；</li>

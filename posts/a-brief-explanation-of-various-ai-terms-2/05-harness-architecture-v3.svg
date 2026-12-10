@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Harness 外围控制系统全景</title>
+  <desc id="svg-desc">Agent = Model + Harness：四层外围架构叠加 Worktree、Hook、Sandbox 与 Eval。</desc>
+  <defs>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
+    </marker>
+  </defs>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="489" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="488" rx="13.5" fill="url(#dot-grid)" />
+  <g id="header">
+    <text x="44" y="38" class="t-mono">HARNESS ENGINEERING · ARCHITECTURE</text>
+    <text x="44" y="64" class="t-title">Harness 外围控制系统全景（Agent = Model + Harness）</text>
+    <line x1="44" y1="80" x2="916" y2="80" stroke="var(--border)" stroke-width="1" />
+  </g>
+  <g transform="translate(44, 104)">
+    <rect x="0" y="0" width="700" height="72" rx="12" class="card" />
+    <rect x="16" y="16" width="44" height="40" rx="8" fill="var(--blue-fill)" stroke="none" />
+    <text x="38" y="40" text-anchor="middle" class="t-mono-tag c-blue">L4</text>
+    <text x="80" y="41" class="t-heading">规范与记忆</text>
+    <rect x="294" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="355" y="40" text-anchor="middle" class="t-mono-tag c-ink">AGENTS.md</text>
+    <rect x="428" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="489" y="40" text-anchor="middle" class="t-mono-tag c-ink">Memory</text>
+    <rect x="562" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="623" y="40" text-anchor="middle" class="t-mono-tag c-ink">RAG</text>
+  </g>
+  <path d="M 386 183 L 392 189 L 398 183" class="chevron" />
+  <g transform="translate(44, 196)">
+    <rect x="0" y="0" width="700" height="72" rx="12" class="card" />
+    <rect x="16" y="16" width="44" height="40" rx="8" fill="var(--emerald-fill)" stroke="none" />
+    <text x="38" y="40" text-anchor="middle" class="t-mono-tag c-emerald">L3</text>
+    <text x="80" y="41" class="t-heading">技能与编排</text>
+    <rect x="294" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="355" y="40" text-anchor="middle" class="t-mono-tag c-ink">Agent Skill</text>
+    <rect x="428" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="489" y="40" text-anchor="middle" class="t-mono-tag c-ink">SubAgent</text>
+    <rect x="562" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="623" y="40" text-anchor="middle" class="t-mono-tag c-ink">Plugin</text>
+  </g>
+  <path d="M 386 275 L 392 281 L 398 275" class="chevron" />
+  <g transform="translate(44, 288)">
+    <rect x="0" y="0" width="700" height="72" rx="12" class="card" />
+    <rect x="16" y="16" width="44" height="40" rx="8" fill="var(--amber-fill)" stroke="none" />
+    <text x="38" y="40" text-anchor="middle" class="t-mono-tag c-amber">L2</text>
+    <text x="80" y="41" class="t-heading">工具与执行</text>
+    <rect x="294" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="355" y="40" text-anchor="middle" class="t-mono-tag c-ink">CLI</text>
+    <rect x="428" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="489" y="40" text-anchor="middle" class="t-mono-tag c-ink">MCP</text>
+    <rect x="562" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="623" y="40" text-anchor="middle" class="t-mono-tag c-ink">Computer Use</text>
+  </g>
+  <path d="M 386 367 L 392 373 L 398 367" class="chevron" />
+  <g transform="translate(44, 380)">
+    <rect x="0" y="0" width="700" height="72" rx="12" class="card" />
+    <rect x="16" y="16" width="44" height="40" rx="8" fill="var(--violet-fill)" stroke="none" />
+    <text x="38" y="40" text-anchor="middle" class="t-mono-tag c-violet">L1</text>
+    <text x="80" y="41" class="t-heading">大模型底座</text>
+    <rect x="294" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="355" y="40" text-anchor="middle" class="t-mono-tag c-ink">Model 上限</text>
+    <rect x="428" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="489" y="40" text-anchor="middle" class="t-mono-tag c-ink">推理规划</text>
+    <rect x="562" y="19" width="122" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="623" y="40" text-anchor="middle" class="t-mono-tag c-ink">上下文窗口</text>
+  </g>
+  <g transform="translate(766, 104)">
+    <rect x="0" y="0" width="150" height="348" rx="14" fill="var(--surface)" stroke="var(--rose-stroke)" stroke-width="1" stroke-dasharray="5 4" />
+    <rect x="18" y="16" width="114" height="24" rx="12" fill="var(--rose-fill)" stroke="none" />
+    <text x="75" y="32" text-anchor="middle" class="t-mono-tag c-rose">SAFETY &amp; EVAL</text>
+    <g data-hairline-component="stack">
+<path d="M36.33 131.99L36.92 130.94L38.14 130.04L67.05 114.63L68.8 113.95L70.9 113.56L73.15 113.5L75.33 113.78L77.22 114.37L109.32 128.24L110.74 129.09L111.55 130.09L111.67 131.17L111.67 134.96L111.08 136.01L109.86 136.92L80.95 152.33L79.2 153.01L77.1 153.39L74.85 153.45L72.67 153.17L70.78 152.58L38.68 138.71L37.26 137.87L36.45 136.86L36.33 135.78Z" class="hl-lo-plate" />
+<path d="M111.67 131.17L111.08 132.22L109.86 133.13L80.95 148.54L79.2 149.22L77.1 149.6L74.85 149.66L72.67 149.38L70.78 148.79L38.68 134.92L37.26 134.08L36.45 133.07" class="hl-crease" />
+<path d="M36.33 118.09L36.92 117.05L38.14 116.14L67.05 100.73L68.8 100.05L70.9 99.66L73.15 99.61L75.33 99.89L77.22 100.47L109.32 114.35L110.74 115.19L111.55 116.2L111.67 117.28L111.67 121.07L111.08 122.11L109.86 123.02L80.95 138.43L79.2 139.11L77.1 139.5L74.85 139.55L72.67 139.27L70.78 138.69L38.68 124.81L37.26 123.97L36.45 122.96L36.33 121.88Z" class="hl-sil" />
+<path d="M111.67 117.28L111.08 118.32L109.86 119.23L80.95 134.64L79.2 135.32L77.1 135.71L74.85 135.76L72.67 135.48L70.78 134.9L38.68 121.02L37.26 120.18L36.45 119.17" class="hl-crease" />
+<path d="M36.33 104.19L36.92 103.15L38.14 102.24L67.05 86.83L68.8 86.15L70.9 85.77L73.15 85.71L75.33 85.99L77.22 86.58L109.32 100.45L110.74 101.29L111.55 102.3L111.67 103.38L111.67 107.17L111.08 108.22L109.86 109.12L80.95 124.53L79.2 125.21L77.1 125.6L74.85 125.66L72.67 125.38L70.78 124.79L38.68 110.91L37.26 110.07L36.45 109.06L36.33 107.98Z" class="hl-sil" />
+<path d="M111.67 103.38L111.08 104.43L109.86 105.33L80.95 120.74L79.2 121.42L77.1 121.81L74.85 121.87L72.67 121.59L70.78 121L38.68 107.12L37.26 106.28L36.45 105.27" class="hl-crease" />
+<path d="M36.33 90.3L36.92 89.25L38.14 88.35L67.05 72.94L68.8 72.26L70.9 71.87L73.15 71.81L75.33 72.09L77.22 72.68L109.32 86.56L110.74 87.4L111.55 88.41L111.67 89.49L111.67 93.28L111.08 94.32L109.86 95.23L80.95 110.64L79.2 111.32L77.1 111.71L74.85 111.76L72.67 111.48L70.78 110.89L38.68 97.02L37.26 96.18L36.45 95.17L36.33 94.09Z" class="hl-hi-plate" />
+<path d="M80.95 106.85L79.2 107.53L77.1 107.92L74.85 107.97L72.67 107.69L70.78 107.1L38.68 93.23L37.26 92.39L36.45 91.38L36.33 90.3L36.92 89.25L38.14 88.35L67.05 72.94L68.8 72.26L70.9 71.87L73.15 71.81L75.33 72.09L77.22 72.68L109.32 86.56L110.74 87.4L111.55 88.41L111.67 89.49L111.08 90.53L109.86 91.44Z" fill="var(--rose-fill)" stroke="none" />
+<path d="M111.67 89.49L111.08 90.53L109.86 91.44L80.95 106.85L79.2 107.53L77.1 107.92L74.85 107.97L72.67 107.69L70.78 107.1L38.68 93.23L37.26 92.39L36.45 91.38" class="hl-edge-line" />
+</g>
+    <text x="75" y="192" text-anchor="middle" class="t-heading">隔离与验收</text>
+    <rect x="16" y="212" width="118" height="32" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="75" y="232" text-anchor="middle" class="t-body">Worktree 副本</text>
+    <rect x="16" y="254" width="118" height="32" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="75" y="274" text-anchor="middle" class="t-body">Hook 强制拦</text>
+    <rect x="16" y="296" width="118" height="32" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="75" y="316" text-anchor="middle" class="t-body">Sandbox / Eval</text>
+  </g>
+</svg>

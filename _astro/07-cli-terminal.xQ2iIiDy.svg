@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">CLI 命令行：一行指令本地串联跑完三步</title>
+  <desc id="svg-desc">对比传统逐个工具多轮调用与 CLI 单条串联指令本地执行。</desc>
+  <defs>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
+    </marker>
+  </defs>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="468" rx="13.5" fill="url(#dot-grid)" />
+  <g id="header">
+    <text x="44" y="38" class="t-mono">CLI · BEFORE / AFTER</text>
+    <text x="44" y="64" class="t-title">CLI 命令行：一行指令本地串联跑完三步</text>
+    <line x1="44" y1="80" x2="916" y2="80" stroke="var(--border)" stroke-width="1" />
+  </g>
+  <g transform="translate(44, 108)">
+    <rect x="0" y="0" width="406" height="328" rx="14" class="card" />
+    <rect x="20" y="20" width="152" height="24" rx="12" fill="var(--rose-fill)" stroke="none" />
+    <text x="96" y="36" text-anchor="middle" class="t-mono-tag c-rose">BEFORE · 逐个工具调用</text>
+    <text x="20" y="70" class="t-heading">多轮往返 · 挤占上下文</text>
+
+    <g transform="translate(20, 82)">
+      <rect x="0" y="0" width="366" height="142" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
+      <g data-hairline-component="deck">
+<path d="M121.93 84.75L122.56 83.43L124.01 82.27L170.29 55.8L172.41 54.91L175.01 54.38L177.81 54.27L180.56 54.57L182.97 55.27L240.88 78.59L242.73 79.61L243.83 80.85L244.07 82.2L244.07 93.25L243.44 94.57L241.99 95.73L195.71 122.2L193.59 123.09L190.99 123.62L188.19 123.74L185.44 123.43L183.03 122.74L125.12 99.41L123.27 98.39L122.17 97.15L121.93 95.8Z" class="hl-sil" />
+<path d="M244.07 82.2L243.44 83.52L241.99 84.68L195.71 111.15L193.59 112.04L190.99 112.57L188.19 112.68L185.44 112.38L183.03 111.68L125.12 88.36L123.27 87.34L122.17 86.09" class="hl-crease" />
+<path d="M173.3 38.95L173.42 38.68L173.71 38.45L174.14 38.28L174.66 38.17L175.22 38.15L175.77 38.21L176.25 38.35L231.4 60.56L231.77 60.77L231.99 61.01L232.04 61.28L232.04 83.39L231.92 83.65L231.63 83.89L231.2 84.06L230.68 84.17L230.12 84.19L229.57 84.13L229.09 83.99L173.93 61.78L173.57 61.57L173.35 61.32L173.3 61.06Z" class="hl-sil" />
+<path d="M232.04 61.28L231.92 61.55L231.63 61.78L231.63 61.78L231.2 61.96L230.68 62.06L230.12 62.08L229.57 62.02L229.09 61.88L173.93 39.67L173.57 39.47L173.35 39.22" class="hl-crease" />
+<path d="M164.04 44.24L164.17 43.98L164.46 43.75L164.88 43.57L165.4 43.46L165.96 43.44L166.51 43.5L166.99 43.64L222.15 65.86L222.52 66.06L222.74 66.31L222.79 66.58L222.79 88.69L222.66 88.95L222.37 89.18L221.94 89.36L221.43 89.46L220.87 89.49L220.32 89.43L219.83 89.29L164.68 67.07L164.31 66.87L164.09 66.62L164.04 66.35Z" class="hl-sil" />
+<path d="M222.79 66.58L222.66 66.84L222.37 67.07L222.37 67.07L221.94 67.25L221.43 67.36L220.87 67.38L220.32 67.32L219.83 67.18L164.68 44.97L164.31 44.76L164.09 44.51" class="hl-crease" />
+<path d="M154.78 41.64L154.91 41.38L155.2 41.15L155.63 40.97L156.14 40.86L156.7 40.84L157.25 40.9L157.74 41.04L212.89 63.26L213.26 63.46L213.48 63.71L213.53 63.98L213.53 93.98L213.4 94.24L213.11 94.48L212.69 94.65L212.17 94.76L211.61 94.78L211.06 94.72L210.58 94.58L155.42 72.37L155.05 72.16L154.83 71.91L154.78 71.64Z" class="hl-hi-plate" />
+<path d="M213.11 64.47L212.69 64.65L212.17 64.76L211.61 64.78L211.06 64.72L210.58 64.58L155.42 42.36L155.05 42.16L154.83 41.91L154.78 41.64L154.91 41.38L155.2 41.15L155.2 41.15L155.63 40.97L156.14 40.86L156.7 40.84L157.25 40.9L157.74 41.04L212.89 63.26L213.26 63.46L213.48 63.71L213.53 63.98L213.4 64.24L213.11 64.47Z" fill="var(--rose-fill)" stroke="none" />
+<path d="M213.53 63.98L213.4 64.24L213.11 64.47L213.11 64.47L212.69 64.65L212.17 64.76L211.61 64.78L211.06 64.72L210.58 64.58L155.42 42.36L155.05 42.16L154.83 41.91" class="hl-crease" />
+<path d="M145.53 54.83L145.65 54.57L145.94 54.34L146.37 54.16L146.89 54.05L147.45 54.03L148 54.09L148.48 54.23L203.64 76.45L204 76.65L204.23 76.9L204.27 77.17L204.27 99.28L204.15 99.54L203.86 99.77L203.43 99.95L202.91 100.05L202.35 100.08L201.8 100.02L201.32 99.88L146.17 77.66L145.8 77.46L145.58 77.21L145.53 76.94Z" class="hl-sil" />
+<path d="M204.27 77.17L204.15 77.43L203.86 77.66L203.86 77.66L203.43 77.84L202.91 77.95L202.35 77.97L201.8 77.91L201.32 77.77L146.17 55.55L145.8 55.35L145.58 55.1" class="hl-crease" />
+</g>
+    </g>
+
+    <circle cx="28" cy="252" r="3.5" fill="var(--rose-stroke)" />
+    <text x="42" y="256" class="t-body">预注入大量工具说明，吃掉上下文窗口</text>
+    <circle cx="28" cy="280" r="3.5" fill="var(--rose-stroke)" />
+    <text x="42" y="284" class="t-body">筛选 → 回传 → 加水印 → 回传 → 打包</text>
+    <circle cx="28" cy="308" r="3.5" fill="var(--rose-stroke)" />
+    <text x="42" y="312" class="t-body">来回交互慢，中间产物留在对话里</text>
+  </g>
+
+  <path d="M 476 264 L 484 272 L 476 280" class="chevron" />
+
+  <g transform="translate(510, 108)">
+    <rect x="0" y="0" width="406" height="328" rx="14" fill="var(--emerald-fill)" stroke="none" />
+    <rect x="20" y="20" width="152" height="24" rx="12" fill="var(--canvas)" stroke="none" />
+    <text x="96" y="36" text-anchor="middle" class="t-mono-tag c-emerald">AFTER · CLI 管道串联</text>
+    <text x="20" y="70" class="t-heading c-emerald">一条指令 · 本地一次跑完</text>
+
+    <g transform="translate(20, 82)">
+      <rect x="0" y="0" width="366" height="142" rx="10" fill="var(--canvas)" stroke="none" />
+      <g data-hairline-component="window">
+<path d="M100.72 74.18L101.27 72.77L102.66 71.51L150.24 41.06L152.35 40.08L154.96 39.47L157.81 39.29L160.64 39.57L163.16 40.27L261.75 78.78L263.71 79.84L264.93 81.14L265.28 82.57L265.28 87.35L264.73 88.76L263.34 90.02L215.76 120.47L213.65 121.45L211.04 122.06L208.19 122.23L205.36 121.96L202.84 121.26L104.25 82.75L102.29 81.69L101.07 80.39L100.72 78.96Z" class="hl-sil" />
+<path d="M265.28 82.57L264.73 83.98L263.34 85.24L215.76 115.69L213.65 116.67L211.04 117.28L208.19 117.45L205.36 117.18L202.84 116.48L104.25 77.97L102.29 76.91L101.07 75.61" class="hl-crease" />
+<path d="M147.16 44.53L257.36 87.57" class="hl-lo-line" />
+<circle cx="160.96" cy="44.66" r="1.8" fill="var(--hl-edge)" />
+<circle cx="168.21" cy="47.49" r="1.8" fill="var(--hl-edge)" />
+<circle cx="175.46" cy="50.33" r="1.8" fill="var(--hl-edge)" />
+<path d="M109.56 67.55L109.89 66.71L110.73 65.95L143.58 44.93L144.84 44.34L146.41 43.97L148.12 43.87L149.82 44.03L151.33 44.45L177.43 54.65L178.61 55.28L179.34 56.06L179.55 56.92L179.55 60.1L179.22 60.95L178.38 61.71L145.53 82.73L144.26 83.32L142.7 83.68L140.98 83.79L139.29 83.63L137.78 83.21L111.68 73.01L110.5 72.38L109.77 71.6L109.56 70.74Z" class="hl-sil" />
+<path d="M179.55 56.92L179.22 57.76L178.38 58.52L145.53 79.54L144.26 80.13L142.7 80.5L140.98 80.6L139.29 80.44L137.78 80.02L111.68 69.82L110.5 69.19L109.77 68.41" class="hl-crease" />
+<path d="M170.87 67.67L171.2 66.82L172.03 66.07L185.63 57.37L186.89 56.78L188.46 56.41L190.17 56.31L191.87 56.47L193.38 56.89L244.12 76.72L245.3 77.35L246.03 78.13L246.24 78.99L246.24 82.97L245.91 83.82L245.08 84.57L231.48 93.27L230.22 93.86L228.65 94.23L226.94 94.33L225.24 94.17L223.73 93.75L172.99 73.93L171.81 73.29L171.08 72.51L170.87 71.65Z" class="hl-hi-plate" />
+<path d="M231.48 89.29L230.22 89.88L228.65 90.24L226.94 90.35L225.24 90.18L223.73 89.77L172.99 69.94L171.81 69.31L171.08 68.53L170.87 67.67L171.2 66.82L172.03 66.07L185.63 57.37L186.89 56.78L188.46 56.41L190.17 56.31L191.87 56.47L193.38 56.89L244.12 76.72L245.3 77.35L246.03 78.13L246.24 78.99L245.91 79.84L245.08 80.59Z" fill="var(--emerald-fill)" stroke="none" />
+<path d="M246.24 78.99L245.91 79.84L245.08 80.59L231.48 89.29L230.22 89.88L228.65 90.24L226.94 90.35L225.24 90.18L223.73 89.77L172.99 69.94L171.81 69.31L171.08 68.53" class="hl-edge-line" />
+<path d="M151.61 83.98L151.94 83.13L152.78 82.38L160.71 77.3L161.97 76.71L163.53 76.35L165.25 76.24L166.94 76.41L168.45 76.83L219.2 96.65L220.38 97.28L221.11 98.06L221.32 98.92L221.32 102.11L220.99 102.96L220.15 103.71L212.22 108.79L210.96 109.37L209.4 109.74L207.68 109.84L205.99 109.68L204.48 109.26L153.73 89.44L152.55 88.81L151.82 88.02L151.61 87.17Z" class="hl-sil" />
+<path d="M221.32 98.92L220.99 99.77L220.15 100.52L212.22 105.6L210.96 106.19L209.4 106.55L207.68 106.66L205.99 106.49L204.48 106.07L153.73 86.25L152.55 85.62L151.82 84.84" class="hl-crease" />
+</g>
+    </g>
+
+    <circle cx="28" cy="252" r="3.5" fill="var(--emerald-solid)" />
+    <text x="42" y="256" class="t-body">只需提供一个终端执行基础能力</text>
+    <circle cx="28" cy="280" r="3.5" fill="var(--emerald-solid)" />
+    <text x="42" y="284" class="t-body">模型写出串联命令，本地一步跑完三步</text>
+    <circle cx="28" cy="308" r="3.5" fill="var(--emerald-solid)" />
+    <text x="42" y="312" class="t-body">仅回传最终结果，省上下文且更快</text>
+  </g>
+</svg>

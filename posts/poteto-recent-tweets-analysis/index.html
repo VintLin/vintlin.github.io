@@ -84,12 +84,14 @@ const plausibleSrc = "https://plausible.io/js/script.js";
 <p>这篇笔记整理了她截至 2026-12-06 晚（北京时间 GMT+8）的推文，主要覆盖 2026-10-06 到 2026-12-06 这两个月，另外补进了她 10-04 发过、10-15 又专门推荐了一次的架构改造提示，以及从 2026-11-18 Gemini 4 Neon 发布起的全量复查（这个区间一共 156 条原帖和回复，其中独立原帖 39 条）。下面先理清她这轮分享里的几条主线，再按使用场景把能直接拿来用的提示词和斜杠指令摊开讲。</p>
 <h2 id="先看全貌土豆姐这轮推文的四条核心主线">先看全貌：土豆姐这轮推文的四条核心主线</h2>
 <p>把她这两个月零散的帖子合在一起看，会发现里面几乎没有“神秘咒语”。它们指向的其实是同一件事：<mark class="ds-marker" data-marker="" data-seed="35"><span class="ds-marker-text">少指望模型自觉，能固化成代码和检查的就做成确定性工程</span></mark>，该对齐的意图尽量放到动手之前。</p>
+<p><img alt="土豆姐推文的四条核心工程主线" loading="lazy" decoding="async" width="960" height="450" src="/_astro/02-poteto-four-pillars.BHLkARAp_160x2Y.svg"></p>
 <h3 id="主线一给说明文字做减法把软约束变成硬检查">主线一：给说明文字做减法，把软约束变成硬检查</h3>
 <p>很多人开始认真用 Coding Agent 后，都会掉进同一个循环：Agent 犯一次错，就在 <code>AGENTS.md</code>、Cursor Rules 或 Skill 里补一段文字提醒。时间一长，规则文件越来越长，上下文窗口被占掉一大块，模型反而更容易顾此失彼。</p>
 <p>土豆姐在 10-17 的帖子里给过一个明确的优先级“方法金字塔”：</p>
 <blockquote>
 <p><strong>代码结构改进 > 静态分析 > 尽量少的散文 / 规则 / skill > 人工审查</strong></p>
 </blockquote>
+<p><img alt="把软约束变成硬检查：Agent 工程方法金字塔" loading="lazy" decoding="async" width="960" height="460" src="/_astro/01-poteto-engineering-pyramid.Izg1B5fq_ZXadaV.svg"></p>
 <p>她认为，仓库里大多数写给 Agent 看的非结构化文本其实是负担：能靠更好的类型设计、API 边界、Linter 或自动化测试卡住的问题，就没必要写成一段“请不要这样做”的散文。实在删不掉的文本，也别凭感觉留着，而是做盲测消融评估（Blinded Ablation Eval）：把完整文档、精简领域文档和零额外文档分别放在隔离提交里跑真实任务，开跑前先定好“修剪规则”（比如大文本组的中位数如果高不出 2 分就直接砍掉），能赚回自己所占上下文窗口的才留下来。</p>
 <p>从 10-14 清理无用注释的 <code>/no-comments</code>、11-19 把失误转成检查的 <code>/correct</code>，到 12-04 的仓库说明审计提示和 12-06 的代码园丁 Bot <code>samwise</code>（发现 PR 里的“杂草”并改成规则防止再生），落脚点都一样：<mark class="ds-marker" data-marker="" data-seed="9843"><span class="ds-marker-text">把反复出现的失败模式变成测试或 lint，不要再写成新的散文</span></mark>。</p>
 <h3 id="主线二别替模型降低标准用妄想目标--实证约束拉高上限">主线二：别替模型降低标准，用「妄想目标 + 实证约束」拉高上限</h3>

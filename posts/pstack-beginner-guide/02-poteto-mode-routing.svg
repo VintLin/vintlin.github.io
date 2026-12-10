@@ -1,115 +1,174 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" width="960" height="496" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">/poteto-mode 工程调度闭环</title>
+  <desc id="svg-desc">用户输入目标与验收线后，/poteto-mode 自动选剧本、隔离子代理执行并附证据交付。</desc>
   <defs>
-    <style>
-      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
-      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
-      .title { font-size: 26px; font-weight: 800; font-style: italic; fill: #0F172A; }
-      .subtitle { font-size: 16.5px; font-weight: 500; font-style: italic; fill: #94A3B8; }
-      .pill { font-size: 14.5px; font-weight: 700; fill: #FFFFFF; }
-      .q-txt { font-size: 14.5px; font-weight: 700; fill: #1E40AF; }
-      .node-title { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
-      .node-sub { font-size: 12.5px; font-weight: 500; fill: #64748B; }
-      .lbl-pink { font-size: 13px; font-weight: 800; fill: #EC4899; }
-      .lbl-blue { font-size: 12.5px; font-weight: 700; fill: #2563EB; }
-      .icon { stroke: #1E293B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
     </marker>
-    <marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EC4899"/>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
     </marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
     </marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
     </marker>
   </defs>
-
-  <!-- Unified Pure White Canvas -->
-  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-
-  <!-- Unified Top-Left Header -->
-  <text x="48" y="52" class="t title">/poteto-mode</text>
-  <text x="242" y="52" class="t subtitle">后台剧本路由、隔离执行与交差前防偷懒门禁</text>
-
-  <!-- Step 1: Entry Pill -->
-  <rect x="190" y="88" width="300" height="40" rx="20" fill="#2563EB"/>
-  <text x="340" y="113" text-anchor="middle" class="t pill">目标 + 已知线索 + 可判定验收标准</text>
-
-  <line x1="340" y1="132" x2="340" y2="162" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/>
-
-  <!-- Step 2: Playbook Matching -->
-  <rect x="180" y="170" width="320" height="46" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
-  <text x="340" y="198" text-anchor="middle" class="t q-txt">匹配 22 个 Playbook，生成待办清单</text>
-
-  <line x1="340" y1="220" x2="340" y2="250" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/>
-
-  <!-- Step 3: poteto-agent isolated execution -->
-  <rect x="180" y="258" width="320" height="46" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.7"/>
-  <text x="340" y="286" text-anchor="middle" class="t q-txt">派发 poteto-agent 隔离上下文执行</text>
-
-  <!-- Right Pink Branch: 遇到歧义 -->
-  <line x1="504" y1="281" x2="600" y2="281" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-pink)"/>
-  <text x="552" y="271" text-anchor="middle" class="t lbl-pink">有歧义？</text>
-
-  <g transform="translate(608, 232)">
-    <rect width="304" height="98" rx="12" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.5"/>
-    <!-- Line-art Prototype Card Icon -->
-    <g transform="translate(20, 24)">
-      <rect x="2" y="4" width="44" height="38" rx="5" fill="#FCE7F3" class="icon"/>
-      <path d="M 14 23 L 21 30 L 34 16" fill="none" class="icon"/>
-    </g>
-    <text x="82" y="40" class="t node-title">先跑可切换小原型验证</text>
-    <text x="82" y="62" class="t node-sub">自己验证方案优劣，</text>
-    <text x="82" y="80" class="t node-sub">不把模糊问题反问甩锅给人</text>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="495" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="494" rx="13.5" fill="url(#dot-grid)" />
+  <g id="header">
+    <text x="44" y="38" class="t-mono">PSTACK · ORCHESTRATION</text>
+    <text x="44" y="64" class="t-title">/poteto-mode 如何调度整个工程流程</text>
+    <line x1="44" y1="80" x2="916" y2="80" stroke="var(--border)" stroke-width="1" />
+  </g>
+  <g transform="translate(44, 152)">
+    <rect x="0" y="0" width="152" height="156" rx="14" class="card" />
+    <circle cx="76" cy="40" r="13" class="hl-hi-plate" />
+    <path d="M 54 74 C 54 60 98 60 98 74" class="hl-hi-line" />
+    <text x="76" y="100" text-anchor="middle" class="t-heading">用户提示词</text>
+    <text x="76" y="122" text-anchor="middle" class="t-body">目标 + 线索</text>
+    <text x="76" y="140" text-anchor="middle" class="t-body">验收线 + 证据</text>
   </g>
 
-  <!-- Down to Step 4 -->
-  <line x1="340" y1="308" x2="340" y2="342" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/>
-  <text x="352" y="330" class="t lbl-blue">跨模块先过 /architect 定数据结构</text>
-
-  <!-- Step 4: Quality Gate Pill -->
-  <rect x="220" y="350" width="240" height="40" rx="20" fill="#2563EB"/>
-  <text x="340" y="375" text-anchor="middle" class="t pill">交差前防偷懒门禁</text>
-
-  <!-- 3 Bottom Gate Branches -->
-  <path d="M 270 394 L 184 426" fill="none" stroke="#EA580C" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arr-orange)"/>
-  <line x1="340" y1="394" x2="480" y2="426" stroke="#16A34A" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arr-green)"/>
-  <path d="M 410 394 L 776 426" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arr-blue)"/>
-
-  <!-- Gate 1: 清理冗余 -->
-  <g transform="translate(48, 434)">
-    <rect width="272" height="76" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
-    <g transform="translate(18, 18)">
-      <path d="M 6 10 L 32 10 M 13 10 L 13 5 L 25 5 L 25 10 M 10 10 L 12 36 L 26 36 L 28 10" fill="#FFEDD5" class="icon"/>
-    </g>
-    <text x="68" y="34" class="t node-title">清理冗余与废话</text>
-    <text x="68" y="56" class="mono node-sub">/no-comments · /unslop</text>
+  <g transform="translate(248, 104)">
+    <rect x="0" y="0" width="668" height="364" rx="14" fill="var(--surface)" stroke="var(--emerald-stroke)" stroke-width="1.15" stroke-dasharray="5 4" />
+    <rect x="20" y="18" width="204" height="24" rx="12" fill="var(--emerald-fill)" stroke="none" />
+    <text x="122" y="34" text-anchor="middle" class="t-mono-tag c-emerald">/POTETO-MODE ORCHESTRATOR</text>
   </g>
 
-  <!-- Gate 2: 附运行证据 -->
-  <g transform="translate(344, 434)">
-    <rect width="272" height="76" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
-    <g transform="translate(18, 18)">
-      <rect x="2" y="4" width="36" height="30" rx="5" fill="#DCFCE7" class="icon"/>
-      <path d="M 12 19 L 18 25 L 29 13" fill="none" class="icon"/>
-    </g>
-    <text x="68" y="34" class="t node-title">附真实运行证据</text>
-    <text x="68" y="56" class="t node-sub">贴实测输出或截图，拒绝口头完工</text>
+  <path d="M 196 230 H 276" class="conn-dash" marker-end="url(#arrow-neutral)" />
+  <text x="236" y="218" text-anchor="middle" class="t-mono-tag">Input</text>
+
+  <g transform="translate(284, 188)">
+    <rect x="0" y="0" width="176" height="84" rx="12" fill="var(--blue-fill)" stroke="none" />
+    <text x="88" y="36" text-anchor="middle" class="t-heading c-blue">1. 自动挑剧本</text>
+    <text x="88" y="58" text-anchor="middle" class="t-body">22 剧本拆入待办</text>
   </g>
 
-  <!-- Gate 3: 点名引用原则 -->
-  <g transform="translate(640, 434)">
-    <rect width="272" height="76" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
-    <g transform="translate(18, 16)">
-      <rect x="4" y="4" width="30" height="36" rx="4" fill="#DBEAFE" class="icon"/>
-      <line x1="11" y1="15" x2="27" y2="15" class="icon"/>
-      <line x1="11" y1="23" x2="24" y2="23" class="icon"/>
-      <line x1="11" y1="31" x2="20" y2="31" class="icon"/>
-    </g>
-    <text x="68" y="34" class="t node-title">点名引用工程原则</text>
-    <text x="68" y="56" class="t node-sub">说明读过并影响决策的具体条目</text>
+  <path d="M 460 230 H 492" class="conn-dash" marker-end="url(#arrow-neutral)" />
+
+  <g transform="translate(500, 188)">
+    <rect x="0" y="0" width="176" height="84" rx="12" fill="var(--violet-fill)" stroke="none" />
+    <text x="88" y="36" text-anchor="middle" class="t-heading c-violet">2. 隔离上下文</text>
+    <text x="88" y="58" text-anchor="middle" class="t-body">poteto-agent 执行</text>
   </g>
+
+  <path d="M 676 230 H 708" class="conn-dash" marker-end="url(#arrow-neutral)" />
+
+  <g transform="translate(716, 188)">
+    <rect x="0" y="0" width="176" height="84" rx="12" fill="var(--amber-fill)" stroke="none" />
+    <text x="88" y="36" text-anchor="middle" class="t-heading c-amber">3. 防偷懒验证</text>
+    <text x="88" y="58" text-anchor="middle" class="t-body">跑原型 · 清废注释</text>
+  </g>
+
+  <path d="M 804 188 V 154 H 588 V 180" stroke="var(--emerald-stroke)" stroke-width="1.3" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow-emerald)" />
+  <text x="696" y="144" text-anchor="middle" class="t-mono-tag c-emerald">Verify &amp; Iterate</text>
+
+  <path d="M 588 272 V 370" class="conn-dash" marker-end="url(#arrow-neutral)" />
+  <text x="604" y="328" class="t-body">验证通过</text>
+
+  <g transform="translate(444, 378)">
+    <rect x="0" y="0" width="288" height="58" rx="12" fill="var(--blue-solid)" stroke="none" />
+    <text x="144" y="27" text-anchor="middle" class="t-pill">4. 附带真实证据交付</text>
+    <text x="144" y="46" text-anchor="middle" class="t-mono-tag" fill="var(--on-solid)">运行日志 / 截图 + 生效原则</text>
+  </g>
+
+  <path d="M 444 407 H 120 V 316" class="conn-dash" marker-end="url(#arrow-neutral)" />
+  <text x="200" y="395" text-anchor="middle" class="t-body">验收闭环</text>
 </svg>
